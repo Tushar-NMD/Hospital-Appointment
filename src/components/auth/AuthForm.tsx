@@ -7,7 +7,6 @@ import { motion } from "framer-motion";
 import { Heart, Stethoscope, User, Eye, EyeOff } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
-import PhotoUpload from "@/components/ui/PhotoUpload";
 import { useApp } from "@/context/AppContext";
 import { UserRole } from "@/types";
 
@@ -79,17 +78,15 @@ export default function AuthForm({ mode }: AuthFormProps) {
         setLoading(false);
         return;
       }
-      if (!form.photo) {
-        setError("Please upload your profile photo");
-        setLoading(false);
-        return;
-      }
+      // Generate default avatar URL instead of requiring photo upload
+      const defaultPhoto = `https://ui-avatars.com/api/?name=${encodeURIComponent(form.name)}&size=200&background=4F46E5&color=fff&bold=true`;
+      
       const result = await register({
         name: form.name,
         email: form.email,
         password: form.password,
         phone: `+91${phoneDigits}`,
-        photo: form.photo,
+        photo: defaultPhoto,
         role,
       });
       if (result.success) {
@@ -114,7 +111,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
         className="w-full max-w-md"
       >
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-primary-600 rounded-2xl shadow-lg shadow-primary-600/30 mb-4">
+          <div className="inline-flex items-center justify-center w-14 h-14 bg-primary-600 rounded-md shadow-lg shadow-primary-600/30 mb-4">
             {isDoctor ? (
               <Stethoscope className="w-7 h-7 text-white" />
             ) : (
@@ -130,11 +127,11 @@ export default function AuthForm({ mode }: AuthFormProps) {
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
-          <div className="flex gap-2 mb-6 p-1 bg-gray-100 rounded-xl">
+        <div className="bg-white rounded-md shadow-xl border border-gray-100 p-8">
+          <div className="flex gap-2 mb-6 p-1 bg-gray-100 rounded-md">
             <Link
               href={`/auth/${mode}?role=patient`}
-              className={`flex-1 py-2 text-center text-sm font-medium rounded-lg transition-all ${
+              className={`flex-1 py-2 text-center text-sm font-medium rounded-md transition-all ${
                 !isDoctor
                   ? "bg-white text-primary-600 shadow-sm"
                   : "text-gray-500 hover:text-gray-700"
@@ -144,7 +141,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
             </Link>
             <Link
               href={`/auth/${mode}?role=doctor`}
-              className={`flex-1 py-2 text-center text-sm font-medium rounded-lg transition-all ${
+              className={`flex-1 py-2 text-center text-sm font-medium rounded-md transition-all ${
                 isDoctor
                   ? "bg-white text-primary-600 shadow-sm"
                   : "text-gray-500 hover:text-gray-700"
@@ -156,24 +153,15 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === "register" && (
-              <>
-                <PhotoUpload
-                  value={form.photo}
-                  name={form.name || "User"}
-                  onChange={(photo) => setForm({ ...form, photo })}
-                  onClear={() => setForm({ ...form, photo: "" })}
-                  required
-                />
-                <Input
-                  id="name"
-                  label="Full Name"
-                  placeholder={isDoctor ? "Dr. John Smith" : "John Smith"}
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value.slice(0, 20) })}
-                  required
-                  maxLength={20}
-                />
-              </>
+              <Input
+                id="name"
+                label="Full Name"
+                placeholder={isDoctor ? "Dr. John Smith" : "John Smith"}
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value.slice(0, 20) })}
+                required
+                maxLength={20}
+              />
             )}
             <Input
               id="email"
@@ -218,13 +206,13 @@ export default function AuthForm({ mode }: AuthFormProps) {
             </div>
 
             {error && (
-              <div className="p-3 rounded-xl bg-red-50 text-red-600 text-sm border border-red-100">
+              <div className="p-3 rounded-md bg-red-50 text-red-600 text-sm border border-red-100">
                 {error}
               </div>
             )}
 
             {success && (
-              <div className="p-3 rounded-xl bg-green-50 text-green-600 text-sm border border-green-100">
+              <div className="p-3 rounded-md bg-green-50 text-green-600 text-sm border border-green-100">
                 ✓ Registration successful! Redirecting to login...
               </div>
             )}
@@ -239,12 +227,12 @@ export default function AuthForm({ mode }: AuthFormProps) {
           </form>
 
           {mode === "login" && (
-            <div className="mt-4 p-3 bg-gray-50 rounded-xl text-xs text-gray-500">
+            <div className="mt-4 p-3 bg-gray-50 rounded-md text-xs text-gray-500">
               <p className="font-medium text-gray-700 mb-1">Demo Credentials:</p>
               {isDoctor ? (
-                <p>doctor@medcare.com / doctor123</p>
+                <p>doctor@medcare.com / 12345</p>
               ) : (
-                <p>patient@medcare.com / patient123</p>
+                <p>patient@medcare.com / 12345</p>
               )}
             </div>
           )}

@@ -53,7 +53,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center shadow-lg shadow-primary-600/30 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 bg-primary-600 rounded-md flex items-center justify-center shadow-lg shadow-primary-600/30 group-hover:scale-105 transition-transform">
               <Heart className="w-5 h-5 text-white" fill="white" />
             </div>
             <span
@@ -92,7 +92,7 @@ export default function Navbar() {
                       <Button 
                         variant={pathname.startsWith("/patient/doctors") ? "primary" : "ghost"} 
                         size="sm" 
-                        className={!pathname.startsWith("/patient/doctors") && (scrolled || !isHome) ? "" : "text-white hover:bg-white/10"}
+                        className={!pathname.startsWith("/patient/doctors") && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
                       >
                         Find Doctors
                       </Button>
@@ -101,7 +101,7 @@ export default function Navbar() {
                       <Button 
                         variant={pathname.startsWith("/patient/appointments") ? "primary" : "ghost"} 
                         size="sm" 
-                        className={!pathname.startsWith("/patient/appointments") && (scrolled || !isHome) ? "" : "text-white hover:bg-white/10"}
+                        className={!pathname.startsWith("/patient/appointments") && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
                       >
                         My Appointments
                       </Button>
@@ -110,7 +110,7 @@ export default function Navbar() {
                       <Button 
                         variant={pathname === "/patient/profile" ? "primary" : "ghost"} 
                         size="sm" 
-                        className={pathname !== "/patient/profile" && (scrolled || !isHome) ? "" : "text-white hover:bg-white/10"}
+                        className={pathname !== "/patient/profile" && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
                       >
                         Profile
                       </Button>
@@ -123,7 +123,7 @@ export default function Navbar() {
                       <Button 
                         variant={pathname === "/doctor/dashboard" ? "primary" : "ghost"} 
                         size="sm" 
-                        className={pathname !== "/doctor/dashboard" && (scrolled || !isHome) ? "" : "text-white hover:bg-white/10"}
+                        className={pathname !== "/doctor/dashboard" && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
                       >
                         <LayoutDashboard className="w-4 h-4" />
                         Dashboard
@@ -133,7 +133,7 @@ export default function Navbar() {
                       <Button 
                         variant={pathname === "/doctor/profile" ? "primary" : "ghost"} 
                         size="sm" 
-                        className={pathname !== "/doctor/profile" && (scrolled || !isHome) ? "" : "text-white hover:bg-white/10"}
+                        className={pathname !== "/doctor/profile" && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
                       >
                         Profile
                       </Button>
@@ -142,9 +142,9 @@ export default function Navbar() {
                 )}
                 <Link
                   href={profileLink}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 transition-colors"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-gray-100 hover:bg-gray-200 transition-colors"
                 >
-                  <Avatar src={user.photo} name={user.name} size="sm" className="rounded-lg" />
+                  <Avatar src={user.photo} name={user.name} size="sm" className="rounded-md" />
                   <span className="text-sm font-medium text-gray-700">{user.name}</span>
                 </Link>
                 <Button variant="ghost" size="sm" onClick={logout}>
@@ -157,13 +157,27 @@ export default function Navbar() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className={scrolled || !isHome ? "" : "text-white hover:bg-white/10"}
+                    className={
+                      scrolled || !isHome
+                        ? "bg-primary-100 text-primary-700 border border-primary-200 hover:bg-primary-200"
+                        : "bg-primary-800/80 text-primary-50 border border-primary-400/40 hover:bg-primary-700"
+                    }
                   >
                     Patient Login
                   </Button>
                 </Link>
                 <Link href="/auth/login?role=doctor">
-                  <Button size="sm">Doctor Login</Button>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    className={
+                      scrolled || !isHome
+                        ? ""
+                        : "border border-primary-400/50 shadow-lg shadow-primary-950/30"
+                    }
+                  >
+                    Doctor Login
+                  </Button>
                 </Link>
               </>
             )}
@@ -214,13 +228,18 @@ export default function Navbar() {
                 </>
               ) : (
                 <>
-                  <Link href="/auth/login?role=patient" onClick={() => setIsOpen(false)}>
-                    <Button variant="outline" className="w-full">
+                  <Link href="/auth/login?role=patient" className="block" onClick={() => setIsOpen(false)}>
+                    <Button
+                      variant="ghost"
+                      className="w-full bg-primary-100 text-primary-700 border border-primary-200 hover:bg-primary-200"
+                    >
                       Patient Login
                     </Button>
                   </Link>
-                  <Link href="/auth/login?role=doctor" onClick={() => setIsOpen(false)}>
-                    <Button className="w-full">Doctor Login</Button>
+                  <Link href="/auth/login?role=doctor" className="block" onClick={() => setIsOpen(false)}>
+                    <Button variant="primary" className="w-full">
+                      Doctor Login
+                    </Button>
                   </Link>
                 </>
               )}

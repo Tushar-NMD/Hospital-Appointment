@@ -61,7 +61,7 @@ export default function HeroCarousel() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-6"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white/10 backdrop-blur-sm border border-white/20 mb-6"
             >
               <Sparkles className="w-4 h-4 text-yellow-300" />
               <span className="text-sm font-medium">Trusted by 10,000+ Patients</span>
@@ -96,13 +96,13 @@ export default function HeroCarousel() {
               className="flex flex-wrap gap-4"
             >
               <Link href="/auth/register?role=patient">
-                <Button size="lg" className="bg-white text-primary-700 hover:bg-primary-50">
+                <Button size="lg" variant="primary" className="border border-primary-400/50 shadow-lg shadow-primary-950/30">
                   {slide.cta}
                   <ArrowRight className="w-5 h-5" />
                 </Button>
               </Link>
               <Link href="/auth/login?role=doctor">
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+                <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-primary-700 shadow-lg">
                   Doctor Portal
                 </Button>
               </Link>
@@ -142,9 +142,9 @@ export default function HeroCarousel() {
               >
                 <div className="relative w-full h-full">
                   {/* Paper card layers */}
-                  <div className="absolute top-4 left-4 right-0 bottom-0 bg-white/10 rounded-3xl transform rotate-3 backdrop-blur-sm" />
-                  <div className="absolute top-2 left-2 right-2 bottom-2 bg-white/20 rounded-3xl transform -rotate-2 backdrop-blur-sm" />
-                  <div className="absolute inset-0 bg-white rounded-3xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition-transform duration-500">
+                  <div className="absolute top-4 left-4 right-0 bottom-0 bg-white/10 rounded-md transform rotate-3 backdrop-blur-sm" />
+                  <div className="absolute top-2 left-2 right-2 bottom-2 bg-white/20 rounded-md transform -rotate-2 backdrop-blur-sm" />
+                  <div className="absolute inset-0 bg-white rounded-md shadow-2xl overflow-hidden transform hover:scale-[1.02] transition-transform duration-500">
                     <Image
                       src={slide.image}
                       alt={slide.title}
@@ -154,7 +154,7 @@ export default function HeroCarousel() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-primary-900/60 to-transparent" />
                     <div className="absolute bottom-6 left-6 right-6">
-                      <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-lg">
+                      <div className="bg-white/95 backdrop-blur-sm rounded-md p-4 shadow-lg">
                         <p className="text-sm text-gray-500">Featured Service</p>
                         <p className="font-semibold text-gray-900">{slide.subtitle}</p>
                       </div>
@@ -168,7 +168,7 @@ export default function HeroCarousel() {
             <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-4 z-20">
               <button
                 onClick={prev}
-                className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-white/30 transition-colors"
+                className="w-10 h-10 rounded-md bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-white/30 transition-colors"
                 aria-label="Previous slide"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -181,7 +181,7 @@ export default function HeroCarousel() {
                       setDirection(i > current ? 1 : -1);
                       setCurrent(i);
                     }}
-                    className={`h-2 rounded-full transition-all duration-300 ${
+                    className={`h-2 rounded-sm transition-all duration-300 ${
                       i === current ? "w-8 bg-white" : "w-2 bg-white/40"
                     }`}
                     aria-label={`Go to slide ${i + 1}`}
@@ -190,7 +190,7 @@ export default function HeroCarousel() {
               </div>
               <button
                 onClick={next}
-                className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-white/30 transition-colors"
+                className="w-10 h-10 rounded-md bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-white/30 transition-colors"
                 aria-label="Next slide"
               >
                 <ChevronRight className="w-5 h-5" />

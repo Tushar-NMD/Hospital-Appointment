@@ -89,7 +89,7 @@ export default function Features() {
             >
               <Card hover className="p-6 h-full">
                 <div
-                  className={`w-12 h-12 rounded-xl ${feature.color} flex items-center justify-center mb-4`}
+                  className={`w-12 h-12 rounded-md ${feature.color} flex items-center justify-center mb-4`}
                 >
                   <feature.icon className="w-6 h-6" />
                 </div>

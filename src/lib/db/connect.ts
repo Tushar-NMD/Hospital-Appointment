@@ -1,11 +1,5 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI!;
-
-if (!MONGODB_URI) {
-  throw new Error("Please define MONGODB_URI in .env.local");
-}
-
 interface MongooseCache {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
@@ -27,18 +21,17 @@ if (!global.mongooseCache) {
 export async function connectDB() {
   if (cached.conn) return cached.conn;
 
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    throw new Error("Please define MONGODB_URI in your environment variables");
+  }
+
   if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI, {
+    cached.promise = mongoose.connect(uri, {
       bufferCommands: false,
     });
   }
 
   cached.conn = await cached.promise;
-
-  console.log("Connected to DB:", mongoose.connection.db?.databaseName);
-
-  console.log("MongoDB Connected");
-  console.log("Connected to DB:", mongoose.connection.db?.databaseName);
-
   return cached.conn;
 }
