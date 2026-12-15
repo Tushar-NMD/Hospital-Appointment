@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Heart, Mail, Phone, MapPin } from "lucide-react";
+import { Cross, Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -9,7 +9,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <div className="w-10 h-10 bg-primary-600 rounded-md flex items-center justify-center shadow-lg shadow-primary-600/30">
-                <Heart className="w-5 h-5 text-white" fill="white" />
+                <Cross className="w-5 h-5 text-white" fill="white" />
               </div>
               <span className="font-display font-bold text-xl text-white">
                 Med<span className="text-primary-400">Care</span>

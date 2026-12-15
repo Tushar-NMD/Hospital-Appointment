@@ -29,7 +29,7 @@ import { cn, formatCurrency } from "@/lib/utils";
 export default function DoctorDetailPage() {
   const params = useParams();
   const router = useRouter();
-  const { fetchDoctor, fetchSlots, bookAppointment } = useApp();
+  const { user, fetchDoctor, fetchSlots, bookAppointment } = useApp();
 
   const doctorId = params.id as string;
   const [doctor, setDoctor] = useState<User | null>(null);
@@ -105,22 +105,25 @@ export default function DoctorDetailPage() {
     setBooking(false);
   };
 
+  const loadRazorpayScript = (): Promise<boolean> => {
+    if (typeof window !== "undefined" && window.Razorpay) {
+      return Promise.resolve(true);
+    }
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.async = true;
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
+  };
+
   const handleRazorpayPayment = async () => {
     setBooking(true);
     setError("");
 
     try {
-      // Load Razorpay script
-      const script = document.createElement("script");
-      script.src = "https://checkout.razorpay.com/v1/checkout.js";
-      script.async = true;
-      document.body.appendChild(script);
-
-      await new Promise((resolve) => {
-        script.onload = resolve;
-      });
-
-      // Create Razorpay order
       const orderRes = await fetch("/api/payment/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -139,7 +142,31 @@ export default function DoctorDetailPage() {
         return;
       }
 
-      // Initialize Razorpay
+      if (orderData.data.mode === "manual_upi" || !orderData.data.order) {
+        const result = await bookAppointment({
+          doctorId,
+          date: selectedDate,
+          timeSlot: selectedSlot,
+          symptoms,
+          paymentMethod: "upi",
+        });
+
+        if (result.success) {
+          setSuccess(true);
+        } else {
+          setError(result.message);
+        }
+        setBooking(false);
+        return;
+      }
+
+      const loaded = await loadRazorpayScript();
+      if (!loaded) {
+        setError("Failed to load payment gateway. Please try again.");
+        setBooking(false);
+        return;
+      }
+
       const options = {
         key: orderData.data.key,
         amount: orderData.data.order.amount,
@@ -148,7 +175,6 @@ export default function DoctorDetailPage() {
         description: `Consultation with ${doctor?.name}`,
         order_id: orderData.data.order.id,
         handler: async (response: RazorpayResponse) => {
-          // Verify payment and book appointment
           const result = await bookAppointment({
             doctorId,
             date: selectedDate,
@@ -168,11 +194,12 @@ export default function DoctorDetailPage() {
           setBooking(false);
         },
         prefill: {
-          name: doctor?.name || "",
-          email: doctor?.email || "",
+          name: user?.name || "",
+          email: user?.email || "",
+          contact: user?.phone || "",
         },
         theme: {
-          color: "#0EA5E9",
+          color: "#2563eb",
         },
         modal: {
           ondismiss: () => {

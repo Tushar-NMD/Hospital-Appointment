@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Heart, Stethoscope, User, Eye, EyeOff } from "lucide-react";
+import { Cross, Stethoscope, User, Eye, EyeOff } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import { useApp } from "@/context/AppContext";
@@ -264,7 +264,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
         <p className="text-center mt-6">
           <Link href="/" className="text-sm text-gray-500 hover:text-primary-600 inline-flex items-center gap-1">
-            <Heart className="w-3 h-3" />
+            <Cross className="w-3 h-3" />
             Back to Home
           </Link>
         </p>

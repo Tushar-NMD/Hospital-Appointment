@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Heart,
+  Cross,
   Menu,
   X,
   LogOut,
@@ -54,7 +54,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
             <div className="w-10 h-10 bg-primary-600 rounded-md flex items-center justify-center shadow-lg shadow-primary-600/30 group-hover:scale-105 transition-transform">
-              <Heart className="w-5 h-5 text-white" fill="white" />
+              <Cross className="w-5 h-5 text-white" fill="white" />
             </div>
             <span
               className={cn(
@@ -89,27 +89,27 @@ export default function Navbar() {
                 {user.role === "patient" && (
                   <>
                     <Link href="/patient/doctors">
-                      <Button 
-                        variant={pathname.startsWith("/patient/doctors") ? "primary" : "ghost"} 
-                        size="sm" 
+                      <Button
+                        variant={pathname.startsWith("/patient/doctors") ? "primary" : "ghost"}
+                        size="sm"
                         className={!pathname.startsWith("/patient/doctors") && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
                       >
                         Find Doctors
                       </Button>
                     </Link>
                     <Link href="/patient/appointments">
-                      <Button 
-                        variant={pathname.startsWith("/patient/appointments") ? "primary" : "ghost"} 
-                        size="sm" 
+                      <Button
+                        variant={pathname.startsWith("/patient/appointments") ? "primary" : "ghost"}
+                        size="sm"
                         className={!pathname.startsWith("/patient/appointments") && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
                       >
                         My Appointments
                       </Button>
                     </Link>
                     <Link href="/patient/profile">
-                      <Button 
-                        variant={pathname === "/patient/profile" ? "primary" : "ghost"} 
-                        size="sm" 
+                      <Button
+                        variant={pathname === "/patient/profile" ? "primary" : "ghost"}
+                        size="sm"
                         className={pathname !== "/patient/profile" && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
                       >
                         Profile
@@ -120,9 +120,9 @@ export default function Navbar() {
                 {user.role === "doctor" && (
                   <>
                     <Link href="/doctor/dashboard">
-                      <Button 
-                        variant={pathname === "/doctor/dashboard" ? "primary" : "ghost"} 
-                        size="sm" 
+                      <Button
+                        variant={pathname === "/doctor/dashboard" ? "primary" : "ghost"}
+                        size="sm"
                         className={pathname !== "/doctor/dashboard" && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
                       >
                         <LayoutDashboard className="w-4 h-4" />
@@ -130,9 +130,9 @@ export default function Navbar() {
                       </Button>
                     </Link>
                     <Link href="/doctor/profile">
-                      <Button 
-                        variant={pathname === "/doctor/profile" ? "primary" : "ghost"} 
-                        size="sm" 
+                      <Button
+                        variant={pathname === "/doctor/profile" ? "primary" : "ghost"}
+                        size="sm"
                         className={pathname !== "/doctor/profile" && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
                       >
                         Profile

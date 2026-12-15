@@ -32,21 +32,28 @@ export async function POST(req: NextRequest) {
       return error("Invalid payment method");
     }
 
-    // Verify Razorpay payment for UPI
-    if (paymentMethod === "upi") {
+    // Verify Razorpay payment when Razorpay tokens are submitted
+    let upiVerified = false;
+    if (paymentMethod === "upi" && (razorpayPaymentId || razorpayOrderId || razorpaySignature)) {
       if (!razorpayPaymentId || !razorpayOrderId || !razorpaySignature) {
         return error("Payment verification details missing");
       }
 
+      const keySecret = process.env.RAZORPAY_KEY_SECRET;
+      if (!keySecret) {
+        return error("Payment verification is not configured", 500);
+      }
+
       const sign = razorpayOrderId + "|" + razorpayPaymentId;
       const expectedSign = crypto
-        .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET!)
+        .createHmac("sha256", keySecret)
         .update(sign)
         .digest("hex");
 
       if (razorpaySignature !== expectedSign) {
         return error("Invalid payment signature", 400);
       }
+      upiVerified = true;
     }
 
     const patient = await User.findById(auth.payload.userId);
@@ -85,7 +92,7 @@ export async function POST(req: NextRequest) {
       symptoms: symptoms.trim(),
       consultationFee: profile.consultationFee,
       paymentMethod,
-      paymentStatus: paymentMethod === "upi" ? "paid" : "pending",
+      paymentStatus: paymentMethod === "upi" && upiVerified ? "paid" : "pending",
       emailSent: false,
     });
 
