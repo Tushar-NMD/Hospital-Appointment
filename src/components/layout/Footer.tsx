@@ -1,6 +1,7 @@
 
 import Link from "next/link";
-import { Cross, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
+// import { Cross, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
+import { HeartPulse, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -11,26 +12,30 @@ export default function Footer() {
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-16">
 
           {/* BRAND */}
-          <div className="lg:pr-6">
-            <Link href="/#home" className="mb-6 inline-flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#315F55]">
-                <Cross className="h-5 w-5 text-white" strokeWidth={2.5} />
-              </div>
+         {/* BRAND */}
+<div className="lg:pr-6">
+  <Link href="/#home" className="mb-6 inline-flex items-center gap-3">
+    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1E4545]">
+      <HeartPulse
+        className="h-6 w-6 text-white"
+        strokeWidth={1.8}
+      />
+    </div>
 
-              <span className="font-display text-2xl font-bold tracking-tight text-white">
-                Med<span className="text-[#8CB9A8]">Care</span>
-              </span>
-            </Link>
+    <span className="font-display text-2xl font-bold tracking-tight text-white">
+      MedCare<span className="text-[#8CB9A8]">.</span>
+    </span>
+  </Link>
 
-            <p className="max-w-xs text-sm leading-7 text-[#B5C5BF]">
-              Your trusted healthcare partner. Making quality healthcare
-              accessible through simple appointments and personalized care.
-            </p>
+  <p className="max-w-xs text-sm leading-7 text-[#B5C5BF]">
+    Your trusted healthcare partner. Making quality healthcare
+    accessible through simple appointments and personalized care.
+  </p>
 
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#8CB9A8]">
-              Your Health, Our Priority.
-            </p>
-          </div>
+  <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#8CB9A8]">
+    Your Health, Our Priority.
+  </p>
+</div>
 
           {/* QUICK LINKS */}
           <div>

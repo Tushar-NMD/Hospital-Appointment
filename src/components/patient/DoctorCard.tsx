@@ -144,7 +144,9 @@ export default function DoctorCard({ user, profile }: DoctorCardProps) {
           href={`/patient/doctors/${user.id}`}
           className="mt-6 block"
         >
-          <Button className="group/button flex w-full items-center justify-center gap-2 rounded-xl bg-[#315F55] py-3 font-semibold text-white transition-all duration-300 hover:bg-[#264C43]">
+         
+          {/* <Button className="group/button flex w-full items-center justify-center gap-2 rounded-xl bg-[#315F55] py-3 font-semibold text-white transition-all duration-300 hover:bg-[#264C43]"> */}
+            <Button className="!bg-[#315F55] !text-white hover:!bg-[#264C43] group/button flex w-full items-center justify-center gap-2 rounded-xl py-3 font-semibold transition-all duration-300">
             View Profile & Book
             <ArrowUpRight
               size={17}
