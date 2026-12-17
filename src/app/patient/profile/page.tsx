@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -30,10 +31,12 @@ export default function PatientProfilePage() {
 
   const handleSave = async () => {
     if (!user) return;
+
     if (!form.name || !form.phone) {
       setError("Please fill in all required fields");
       return;
     }
+
     if (!form.photo) {
       setError("Please upload your profile photo");
       return;
@@ -41,40 +44,57 @@ export default function PatientProfilePage() {
 
     setSaving(true);
     setError("");
-    const result = await updatePatientProfile({
-      name: form.name,
-      phone: form.phone,
-      photo: form.photo,
-    });
 
-    if (result.success) {
-      setSaved(true);
-      setTimeout(() => setSaved(false), 2000);
-    } else {
-      setError(result.message);
+    try {
+      const result = await updatePatientProfile({
+        name: form.name,
+        phone: form.phone,
+        photo: form.photo,
+      });
+
+      if (result.success) {
+        setSaved(true);
+        setTimeout(() => setSaved(false), 2000);
+      } else {
+        setError(result.message);
+      }
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setSaving(false);
     }
-    setSaving(false);
   };
 
   return (
     <ProtectedRoute allowedRole="patient">
-      <div className="min-h-screen bg-gray-50 pt-24 pb-12">
-        <div className="max-w-lg mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-[#F0F4F0] pt-24 pb-12">
+        <div className="w-full mx-auto px-4 sm:px-6 lg:px-8">
+
+          {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="mb-8"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center">
-                <User className="w-5 h-5 text-primary-600" />
+              <div className="w-10 h-10 bg-[#E1EBE4] rounded-xl flex items-center justify-center">
+                <User className="w-5 h-5 text-[#315F55]" />
               </div>
-              <h1 className="font-display text-3xl font-bold text-gray-900">My Profile</h1>
+
+              <h1 className="font-display text-3xl font-bold text-[#315F55]">
+                My Profile
+              </h1>
             </div>
-            <p className="text-gray-600">View and update your personal information and photo.</p>
+
+            <p className="text-[#526E64]">
+              View and update your personal information and photo.
+            </p>
           </motion.div>
 
-          <Card className="p-6 sm:p-8 space-y-6">
+          {/* Profile Card */}
+          <Card className="!w-full !border !border-[#DCE8E1] !bg-[#F0F4F0] p-6 sm:p-8 space-y-6">
+
+            {/* Profile Photo */}
             <PhotoUpload
               value={form.photo}
               name={form.name || user?.name || "Patient"}
@@ -83,6 +103,7 @@ export default function PatientProfilePage() {
               required
             />
 
+            {/* Full Name */}
             <Input
               id="name"
               label="Full Name"
@@ -91,6 +112,7 @@ export default function PatientProfilePage() {
               required
             />
 
+            {/* Phone Number */}
             <Input
               id="phone"
               label="Phone Number"
@@ -99,31 +121,51 @@ export default function PatientProfilePage() {
               required
             />
 
-            <div className="space-y-3 pt-2 border-t border-gray-100">
-              <div className="flex items-center gap-3 text-sm text-gray-600">
-                <Mail className="w-4 h-4 text-gray-400" />
+            {/* Account Information */}
+            <div className="space-y-3 pt-4 border-t border-[#DCE8E1]">
+
+              <div className="flex items-center gap-3 text-sm text-[#526E64]">
+                <Mail className="w-4 h-4 text-[#6B9B89]" />
                 <span>{user?.email}</span>
               </div>
+
               {user?.createdAt && (
-                <div className="flex items-center gap-3 text-sm text-gray-600">
-                  <Calendar className="w-4 h-4 text-gray-400" />
-                  <span>Member since {formatDate(user.createdAt.split("T")[0])}</span>
+                <div className="flex items-center gap-3 text-sm text-[#526E64]">
+                  <Calendar className="w-4 h-4 text-[#6B9B89]" />
+                  <span>
+                    Member since {formatDate(user.createdAt.split("T")[0])}
+                  </span>
                 </div>
               )}
-              <div className="flex items-center gap-3 text-sm text-gray-600">
-                <Phone className="w-4 h-4 text-gray-400" />
+
+              <div className="flex items-center gap-3 text-sm text-[#526E64]">
+                <Phone className="w-4 h-4 text-[#6B9B89]" />
                 <span className="capitalize">{user?.role}</span>
               </div>
             </div>
 
+            {/* Error Message */}
             {error && (
-              <div className="p-3 rounded-xl bg-red-50 text-red-600 text-sm">{error}</div>
+              <div className="p-3 rounded-xl border border-red-200 bg-red-50 text-red-600 text-sm">
+                {error}
+              </div>
             )}
 
-            <Button className="w-full" size="lg" onClick={handleSave} disabled={saving}>
+            {/* Save Profile Button */}
+            <Button
+              className="w-full !bg-[#315F55] hover:!bg-[#264C43] !text-white !border-[#315F55] disabled:!bg-[#9AA69F]"
+              size="lg"
+              onClick={handleSave}
+              disabled={saving}
+            >
               <Save className="w-5 h-5" />
-              {saved ? "Profile Saved!" : saving ? "Saving..." : "Save Profile"}
+              {saved
+                ? "Profile Saved!"
+                : saving
+                ? "Saving..."
+                : "Save Profile"}
             </Button>
+
           </Card>
         </div>
       </div>

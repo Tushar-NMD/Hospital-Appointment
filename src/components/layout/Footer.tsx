@@ -1,100 +1,130 @@
+
 import Link from "next/link";
-import { Cross, Mail, Phone, MapPin } from "lucide-react";
+import { Cross, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-br from-primary-900 via-blue-950 to-slate-950 text-primary-100 border-t border-primary-800/40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 bg-primary-600 rounded-md flex items-center justify-center shadow-lg shadow-primary-600/30">
-                <Cross className="w-5 h-5 text-white" fill="white" />
+    <footer className="bg-[#172D35] text-white">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+
+        {/* MAIN FOOTER */}
+        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-16">
+
+          {/* BRAND */}
+          <div className="lg:pr-6">
+            <Link href="/#home" className="mb-6 inline-flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#315F55]">
+                <Cross className="h-5 w-5 text-white" strokeWidth={2.5} />
               </div>
-              <span className="font-display font-bold text-xl text-white">
-                Med<span className="text-primary-400">Care</span>
+
+              <span className="font-display text-2xl font-bold tracking-tight text-white">
+                Med<span className="text-[#8CB9A8]">Care</span>
               </span>
-            </div>
-            <p className="text-primary-200/80 leading-relaxed text-sm">
-              Your trusted platform for booking doctor appointments, managing
-              patient queues, and delivering quality healthcare experiences.
+            </Link>
+
+            <p className="max-w-xs text-sm leading-7 text-[#B5C5BF]">
+              Your trusted healthcare partner. Making quality healthcare
+              accessible through simple appointments and personalized care.
+            </p>
+
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#8CB9A8]">
+              Your Health, Our Priority.
             </p>
           </div>
 
+          {/* QUICK LINKS */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/#home" className="text-primary-200/90 hover:text-primary-300 transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/#features" className="text-primary-200/90 hover:text-primary-300 transition-colors">
-                  Features
-                </Link>
-              </li>
-              <li>
-                <Link href="/#testimonials" className="text-primary-200/90 hover:text-primary-300 transition-colors">
-                  Testimonials
-                </Link>
-              </li>
-              <li>
-                <Link href="/#faq" className="text-primary-200/90 hover:text-primary-300 transition-colors">
-                  FAQ
-                </Link>
-              </li>
+            <h4 className="mb-6 font-display text-base font-semibold text-white">
+              Explore
+            </h4>
+
+            <ul className="space-y-4 text-sm">
+              {[
+                { name: "Home", href: "/#home" },
+                { name: "Features", href: "/#features" },
+                { name: "Testimonials", href: "/#testimonials" },
+                { name: "FAQ", href: "/#faq" },
+              ].map((link) => (
+                <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    className="inline-flex items-center gap-1 text-[#B5C5BF] transition-colors duration-300 hover:text-[#8CB9A8]"
+                  >
+                    {link.name}
+                    <ArrowUpRight
+                      size={13}
+                      className="opacity-0 transition-opacity group-hover:opacity-100"
+                    />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
+          {/* FOR USERS */}
           <div>
-            <h4 className="font-semibold text-white mb-4">For Users</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/auth/login?role=patient" className="text-primary-200/90 hover:text-primary-300 transition-colors">
-                  Patient Login
-                </Link>
-              </li>
-              <li>
-                <Link href="/auth/register?role=patient" className="text-primary-200/90 hover:text-primary-300 transition-colors">
-                  Patient Register
-                </Link>
-              </li>
-              <li>
-                <Link href="/auth/login?role=doctor" className="text-primary-200/90 hover:text-primary-300 transition-colors">
-                  Doctor Login
-                </Link>
-              </li>
-              <li>
-                <Link href="/auth/register?role=doctor" className="text-primary-200/90 hover:text-primary-300 transition-colors">
-                  Doctor Register
-                </Link>
-              </li>
+            <h4 className="mb-6 font-display text-base font-semibold text-white">
+              Get Started
+            </h4>
+
+            <ul className="space-y-4 text-sm">
+              {[
+                { name: "Patient Login", href: "/auth/login?role=patient" },
+                { name: "Patient Register", href: "/auth/register?role=patient" },
+                { name: "Doctor Login", href: "/auth/login?role=doctor" },
+                { name: "Doctor Register", href: "/auth/register?role=doctor" },
+              ].map((link) => (
+                <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    className="text-[#B5C5BF] transition-colors duration-300 hover:text-[#8CB9A8]"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
+          {/* CONTACT */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Contact</h4>
-            <ul className="space-y-3 text-sm text-primary-200/90">
-              <li className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-primary-400" />
-                support@medcare.com
+            <h4 className="mb-6 font-display text-base font-semibold text-white">
+              Get in Touch
+            </h4>
+
+            <ul className="space-y-5 text-sm text-[#B5C5BF]">
+              <li className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#8CB9A8]" />
+                <span>support@medcare.com</span>
               </li>
-              <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-primary-400" />
-                +91 1800-MEDCARE
+
+              <li className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#8CB9A8]" />
+                <span>+91 1800-MEDCARE</span>
               </li>
-              <li className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-primary-400 mt-0.5" />
-                123 Healthcare Avenue, New Delhi, India
+
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8CB9A8]" />
+                <span className="leading-6">
+                  123 Healthcare Avenue,
+                  New Delhi, India
+                </span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-primary-800/60 mt-12 pt-8 text-center text-sm text-primary-300/70">
-          <p>&copy; {new Date().getFullYear()} MedCare. All rights reserved.</p>
+        {/* BOTTOM FOOTER */}
+        <div className="flex flex-col items-center justify-between gap-4 py-7 text-center sm:flex-row">
+          <p className="text-xs text-[#91A69D]">
+            © {new Date().getFullYear()} MedCare. All rights reserved.
+          </p>
+
+          <p className="text-xs text-[#91A69D]">
+            Designed with care for better healthcare.
+          </p>
         </div>
+
       </div>
     </footer>
   );

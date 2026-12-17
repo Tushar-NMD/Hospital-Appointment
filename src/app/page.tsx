@@ -6,7 +6,6 @@ import Services from "@/components/home/Services";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import Testimonials from "@/components/home/Testimonials";
 import FAQ from "@/components/home/FAQ";
-import CTA from "@/components/home/CTA";
 import Footer from "@/components/layout/Footer";
 
 export default function HomePage() {
@@ -20,7 +19,6 @@ export default function HomePage() {
       <WhyChooseUs />
       <Testimonials />
       <FAQ />
-      <CTA />
       <Footer />
     </>
   );

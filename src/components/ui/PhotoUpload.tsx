@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRef, useState } from "react";
@@ -32,10 +33,12 @@ export default function PhotoUpload({
 
   const handleFile = async (file: File) => {
     const validationError = validateImageFile(file);
+
     if (validationError) {
       setError(validationError);
       return;
     }
+
     setError("");
     const dataUrl = await readFileAsDataUrl(file);
     onChange(dataUrl);
@@ -44,15 +47,22 @@ export default function PhotoUpload({
   return (
     <div className={cn("space-y-2", className)}>
       {label && (
-        <label className="block text-sm font-medium text-gray-700">
+        <label className="block text-sm font-medium text-[#315F55]">
           {label}
           {required && <span className="text-red-500 ml-0.5">*</span>}
         </label>
       )}
 
       <div className="flex items-center gap-5">
+        {/* Avatar */}
         <div className="relative group">
-          <Avatar src={value} name={name} size={size} className="ring-4 ring-white shadow-lg" />
+          <Avatar
+            src={value}
+            name={name}
+            size={size}
+            className="ring-4 ring-[#DCE8E1] shadow-md"
+          />
+
           {value && onClear && (
             <button
               type="button"
@@ -68,6 +78,7 @@ export default function PhotoUpload({
           )}
         </div>
 
+        {/* Upload Button */}
         <div>
           <input
             ref={inputRef}
@@ -79,19 +90,25 @@ export default function PhotoUpload({
               if (file) handleFile(file);
             }}
           />
+
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-dashed border-primary-300 text-primary-600 text-sm font-medium hover:bg-primary-50 hover:border-primary-400 transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-dashed border-[#6B9B89] bg-[#E8EFEB] text-[#315F55] text-sm font-semibold hover:bg-[#DCE8E1] hover:border-[#315F55] transition-all duration-200"
           >
             <Camera className="w-4 h-4" />
             {value ? "Change Photo" : "Upload Photo"}
           </button>
-          <p className="text-xs text-gray-400 mt-1.5">JPG, PNG or WebP. Max 2MB.</p>
+
+          <p className="text-xs text-[#6B8278] mt-1.5">
+            JPG, PNG or WebP. Max 2MB.
+          </p>
         </div>
       </div>
 
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && (
+        <p className="text-sm text-red-500">{error}</p>
+      )}
     </div>
   );
 }

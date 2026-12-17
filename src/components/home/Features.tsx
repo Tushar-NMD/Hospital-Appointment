@@ -1,108 +1,189 @@
+
 "use client";
 
 import { motion } from "framer-motion";
 import {
-  Calendar,
+  CalendarDays,
   Users,
   Mail,
-  Clock,
-  Shield,
+  Clock3,
+  ShieldCheck,
   Activity,
+  ArrowUpRight,
 } from "lucide-react";
-import Card from "@/components/ui/Card";
 
 const features = [
   {
-    icon: Calendar,
-    title: "Easy Booking",
+    icon: CalendarDays,
+    title: "Effortless Appointment Booking",
     description:
-      "Book appointments with top doctors in just a few clicks. Choose your preferred date and time slot.",
-    color: "bg-blue-100 text-blue-600",
+      "Find the right doctor, explore available slots and schedule your appointment without unnecessary calls or waiting.",
+    number: "01",
   },
   {
     icon: Users,
-    title: "Expert Doctors",
+    title: "Doctors You Can Trust",
     description:
-      "Browse detailed profiles with degrees, experience, specializations, and patient reviews.",
-    color: "bg-green-100 text-green-600",
+      "Explore doctor profiles with qualifications, specializations, experience and patient reviews.",
+    number: "02",
   },
   {
     icon: Mail,
-    title: "Email Confirmations",
+    title: "Instant Email Confirmations",
     description:
-      "Receive instant email confirmations with appointment details and your serial number.",
-    color: "bg-purple-100 text-purple-600",
+      "Get appointment details, confirmation updates and your serial number directly in your inbox.",
+    number: "03",
   },
   {
-    icon: Clock,
-    title: "Serial Queue System",
+    icon: Clock3,
+    title: "Smart Queue Management",
     description:
-      "Get your token number and track your position in the queue for organized patient flow.",
-    color: "bg-orange-100 text-orange-600",
+      "Know your token number and follow your queue position for a more organized visit.",
+    number: "04",
   },
   {
-    icon: Shield,
-    title: "Secure & Private",
+    icon: ShieldCheck,
+    title: "Privacy Comes First",
     description:
-      "Your health data is protected with industry-standard security and privacy measures.",
-    color: "bg-red-100 text-red-600",
+      "Patient information is handled with security-focused practices and access controls.",
+    number: "05",
   },
   {
     icon: Activity,
-    title: "Real-time Updates",
+    title: "Live Appointment Updates",
     description:
-      "Doctors update appointment status in real-time. Track waiting, confirmed, and completed visits.",
-    color: "bg-teal-100 text-teal-600",
+      "Stay informed as appointment statuses change from confirmed to waiting and completed.",
+    number: "06",
   },
 ];
 
 export default function Features() {
   return (
-    <section id="features" className="py-24 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="features"
+      className="overflow-hidden bg-[#F7F6F2] py-20 sm:py-24"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+
+        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          transition={{ duration: 0.6 }}
+          className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
-          <span className="text-primary-600 font-semibold text-sm uppercase tracking-wider">
-            Why Choose MedCare
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-2 mb-4">
-            Everything You Need for Healthcare
-          </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-            A complete platform connecting patients with doctors for seamless
-            appointment management and quality healthcare.
+          <div className="max-w-2xl">
+            <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#4D8276]">
+              Why Choose MedCare
+            </span>
+
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#172D35] sm:text-4xl lg:text-5xl">
+              Thoughtful features.
+              <br />
+              <span className="font-serif font-normal italic text-[#4D8276]">
+                Better experiences.
+              </span>
+            </h2>
+          </div>
+
+          <p className="max-w-md text-base leading-7 text-[#687A7B] lg:pb-2">
+            Everything you need to make your healthcare journey
+            simpler, more organized and more connected.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-            >
-              <Card hover className="p-6 h-full">
-                <div
-                  className={`w-12 h-12 rounded-md ${feature.color} flex items-center justify-center mb-4`}
-                >
-                  <feature.icon className="w-6 h-6" />
-                </div>
-                <h3 className="font-display font-semibold text-lg text-gray-900 mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  {feature.description}
-                </p>
-              </Card>
-            </motion.div>
-          ))}
+        {/* Featured Layout */}
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+
+          {/* Featured Main Feature */}
+          <motion.div
+            initial={{ opacity: 0, x: -25 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#244C47] p-8 text-white sm:p-10 lg:col-span-5 lg:min-h-[480px]"
+          >
+            <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full border border-white/10" />
+            <div className="absolute -right-10 -top-10 h-52 w-52 rounded-full border border-white/10" />
+
+            <div className="relative z-10 flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">
+                Featured Benefit
+              </span>
+
+              <span className="text-sm text-white/50">01 / 06</span>
+            </div>
+
+            <div className="relative z-10">
+              <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-[#C8DED1]">
+                <CalendarDays size={30} strokeWidth={1.5} />
+              </div>
+
+              <h3 className="max-w-sm text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                Healthcare appointments, on your terms.
+              </h3>
+
+              <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">
+                Discover doctors, check their availability and book
+                appointments at a time that fits your schedule.
+              </p>
+
+              <div className="mt-8 inline-flex items-center gap-3 border-b border-white/30 pb-2 text-sm font-medium text-[#D7E8DD]">
+                Simple. Convenient. Reliable.
+                <ArrowUpRight size={16} />
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Other Features */}
+          <div className="lg:col-span-7">
+            <div className="divide-y divide-[#DFE4DC]">
+              {features.slice(1).map((feature, index) => {
+                const Icon = feature.icon;
+
+                return (
+                  <motion.div
+                    key={feature.title}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45, delay: index * 0.08 }}
+                    className="group flex gap-5 py-6 first:pt-0 last:pb-0 sm:gap-7"
+                  >
+                    <div className="flex shrink-0 flex-col items-center gap-3">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E8EFEB] text-[#315F55] transition-colors duration-300 group-hover:bg-[#315F55] group-hover:text-white">
+                        <Icon size={21} strokeWidth={1.7} />
+                      </div>
+
+                      <span className="text-[10px] font-semibold tracking-widest text-[#A0AAA3]">
+                        {feature.number}
+                      </span>
+                    </div>
+
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between gap-3">
+                        <h3 className="text-lg font-semibold tracking-tight text-[#172D35] transition-colors group-hover:text-[#4D8276] sm:text-xl">
+                          {feature.title}
+                        </h3>
+
+                        <ArrowUpRight
+                          size={18}
+                          className="shrink-0 text-[#A0AAA3] transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#315F55]"
+                        />
+                      </div>
+
+                      <p className="mt-2 max-w-lg text-sm leading-7 text-[#7A8984]">
+                        {feature.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
         </div>
+
       </div>
     </section>
   );

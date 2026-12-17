@@ -1,115 +1,184 @@
+
 "use client";
 
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Star, ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import {
+  Star,
+  ChevronLeft,
+  ChevronRight,
+  Quote,
+} from "lucide-react";
 import { testimonials } from "@/lib/mock-data";
 
 export default function Testimonials() {
   const [current, setCurrent] = useState(0);
 
-  const next = () => setCurrent((prev) => (prev + 1) % testimonials.length);
+  const next = () =>
+    setCurrent((prev) => (prev + 1) % testimonials.length);
+
   const prev = () =>
-    setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    setCurrent(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length
+    );
 
   return (
-    <section id="testimonials" className="py-24 bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="testimonials"
+      className="overflow-hidden  bg-[#F7F6F2] py-20 sm:py-10"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+
+        {/* SECTION HEADING */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          transition={{ duration: 0.6 }}
+          className="mx-auto mb-16 max-w-2xl text-center"
         >
-          <span className="text-primary-600 font-semibold text-sm uppercase tracking-wider">
+          <span className="mb-4 inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#4D8276]">
             Testimonials
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-2 mb-4">
-            What Our Users Say
+
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-[#172D35] sm:text-4xl lg:text-5xl">
+            Stories that speak
+            <span className="font-serif font-normal italic text-[#4D8276]">
+              {" "}for themselves.
+            </span>
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-            Hear from patients and doctors who trust MedCare for their healthcare needs.
+
+          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-[#667773]">
+            Hear from patients and doctors who trust MedCare
+            for a simpler and more comfortable healthcare experience.
           </p>
         </motion.div>
 
-        <div className="relative max-w-4xl mx-auto">
+        {/* TESTIMONIAL SLIDER */}
+        <div className="relative mx-auto max-w-5xl">
+
           <AnimatePresence mode="wait">
             <motion.div
               key={current}
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 0, x: 35 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -50 }}
+              exit={{ opacity: 0, x: -35 }}
               transition={{ duration: 0.4 }}
-              className="bg-gradient-to-br from-primary-50 to-white rounded-3xl p-8 sm:p-12 border border-primary-100 shadow-xl relative"
+              className="relative py-10 sm:py-14"
             >
-              <Quote className="absolute top-6 right-8 w-12 h-12 text-primary-200" />
+              {/* QUOTE ICON */}
+              <div className="absolute right-2 top-5 text-[#DDE8E0] sm:right-5 sm:top-8">
+                <Quote size={55} strokeWidth={1.2} />
+              </div>
 
-              <div className="flex flex-col sm:flex-row items-center gap-6 mb-8">
-                <div className="relative w-20 h-20 rounded-2xl overflow-hidden shadow-lg ring-4 ring-white">
+              {/* RATING */}
+              <div className="mb-9 flex justify-center gap-1 sm:justify-start">
+                {Array.from({
+                  length: testimonials[current].rating,
+                }).map((_, i) => (
+                  <Star
+                    key={i}
+                    size={17}
+                    className="fill-[#C49A52] text-[#C49A52]"
+                  />
+                ))}
+              </div>
+
+              {/* TESTIMONIAL CONTENT */}
+              <blockquote className="relative z-10 mx-auto max-w-4xl text-center font-display text-2xl font-medium leading-relaxed tracking-tight text-[#263F38] sm:text-3xl lg:text-4xl">
+                &ldquo;{testimonials[current].content}&rdquo;
+              </blockquote>
+
+              {/* USER DETAILS */}
+              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5">
+
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-[#D8E5DB]">
                   <Image
                     src={testimonials[current].image}
                     alt={testimonials[current].name}
                     fill
+                    sizes="56px"
                     className="object-cover"
                   />
                 </div>
+
                 <div className="text-center sm:text-left">
-                  <h4 className="font-display font-bold text-xl text-gray-900">
+                  <h3 className="font-display text-base font-semibold text-[#172D35]">
                     {testimonials[current].name}
-                  </h4>
-                  <p className="text-primary-600 font-medium">
+                  </h3>
+
+                  <p className="mt-1 text-sm font-medium text-[#4D8276]">
                     {testimonials[current].role}
                   </p>
-                  <div className="flex gap-1 mt-2 justify-center sm:justify-start">
-                    {Array.from({ length: testimonials[current].rating }).map(
-                      (_, i) => (
-                        <Star
-                          key={i}
-                          className="w-4 h-4 text-yellow-400"
-                          fill="currentColor"
-                        />
-                      )
-                    )}
-                  </div>
                 </div>
               </div>
-
-              <p className="text-gray-700 text-lg leading-relaxed text-center sm:text-left italic">
-                &ldquo;{testimonials[current].content}&rdquo;
-              </p>
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex items-center justify-center gap-4 mt-8">
-            <button
-              onClick={prev}
-              className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-primary-100 transition-colors"
-              aria-label="Previous testimonial"
-            >
-              <ChevronLeft className="w-5 h-5 text-gray-600" />
-            </button>
-            <div className="flex gap-2">
-              {testimonials.map((_, i) => (
+          {/* SLIDER CONTROLS */}
+          <div className="mt-9 flex items-center justify-between">
+
+            <p className="text-xs font-medium tracking-wider text-[#87918D]">
+              <span className="text-[#315F55]">
+                {String(current + 1).padStart(2, "0")}
+              </span>
+              {" "}/{" "}
+              {String(testimonials.length).padStart(2, "0")}
+            </p>
+
+            <div className="flex items-center gap-5">
+
+              {/* DOTS */}
+              <div className="flex items-center gap-2">
+                {testimonials.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setCurrent(i)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      i === current
+                        ? "w-8 bg-[#315F55]"
+                        : "w-1.5 bg-[#C9D2C9] hover:bg-[#78958A]"
+                    }`}
+                    aria-label={`Testimonial ${i + 1}`}
+                    aria-current={i === current ? "true" : undefined}
+                  />
+                ))}
+              </div>
+
+              {/* ARROWS */}
+              <div className="flex items-center gap-2">
                 <button
-                  key={i}
-                  onClick={() => setCurrent(i)}
-                  className={`h-2 rounded-full transition-all ${
-                    i === current ? "w-8 bg-primary-600" : "w-2 bg-gray-300"
-                  }`}
-                  aria-label={`Testimonial ${i + 1}`}
-                />
-              ))}
+                  onClick={prev}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D7DFD9] text-[#315F55] transition-all duration-300 hover:border-[#315F55] hover:bg-[#315F55] hover:text-white"
+                  aria-label="Previous testimonial"
+                >
+                  <ChevronLeft size={19} />
+                </button>
+
+                <button
+                  onClick={next}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D7DFD9] text-[#315F55] transition-all duration-300 hover:border-[#315F55] hover:bg-[#315F55] hover:text-white"
+                  aria-label="Next testimonial"
+                >
+                  <ChevronRight size={19} />
+                </button>
+              </div>
             </div>
-            <button
-              onClick={next}
-              className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-primary-100 transition-colors"
-              aria-label="Next testimonial"
-            >
-              <ChevronRight className="w-5 h-5 text-gray-600" />
-            </button>
           </div>
         </div>
+
+        {/* BOTTOM MESSAGE */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-16 pt-8 text-center"
+        >
+       
+        </motion.div>
+
       </div>
     </section>
   );

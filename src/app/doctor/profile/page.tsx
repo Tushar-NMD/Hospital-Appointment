@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -69,6 +70,7 @@ export default function DoctorProfilePage() {
 
   const handleSave = async () => {
     if (!user) return;
+
     if (
       !form.specialization ||
       !form.degree ||
@@ -79,6 +81,7 @@ export default function DoctorProfilePage() {
       setError("Please fill in all required fields and select available days");
       return;
     }
+
     if (!form.image) {
       setError("Please upload your profile photo");
       return;
@@ -86,6 +89,7 @@ export default function DoctorProfilePage() {
 
     setSaving(true);
     setError("");
+
     const result = await updateDoctorProfile({
       userId: user.id,
       specialization: form.specialization!,
@@ -108,12 +112,13 @@ export default function DoctorProfilePage() {
     } else {
       setError(result.message);
     }
+
     setSaving(false);
   };
 
   return (
     <ProtectedRoute allowedRole="doctor">
-      <div className="min-h-screen bg-gray-50 pt-24 pb-12">
+      <div className="min-h-screen bg-[#F0F4F0] pt-24 pb-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -121,19 +126,20 @@ export default function DoctorProfilePage() {
             className="mb-8"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center">
-                <User className="w-5 h-5 text-primary-600" />
+              <div className="w-10 h-10 bg-[#E1EBE4] rounded-xl flex items-center justify-center">
+                <User className="w-5 h-5 text-[#315F55]" />
               </div>
-              <h1 className="font-display text-3xl font-bold text-gray-900">
+              <h1 className="font-display text-3xl font-bold text-[#243D35]">
                 Doctor Profile Setup
               </h1>
             </div>
-            <p className="text-gray-600">
+
+            <p className="text-[#6B8278]">
               Complete your profile so patients can find and book appointments with you.
             </p>
           </motion.div>
 
-          <Card className="p-6 sm:p-8 space-y-6">
+          <Card className="p-6 sm:p-8 space-y-6 !border-[#DCE8E1]">
             <PhotoUpload
               value={form.image}
               name={user?.name || "Doctor"}
@@ -150,6 +156,7 @@ export default function DoctorProfilePage() {
                 value={form.specialization}
                 onChange={(e) => setForm({ ...form, specialization: e.target.value })}
               />
+
               <Input
                 id="degree"
                 label="Degree & Qualifications *"
@@ -170,6 +177,7 @@ export default function DoctorProfilePage() {
                   setForm({ ...form, experience: parseInt(e.target.value) || 0 })
                 }
               />
+
               <Input
                 id="fee"
                 label="Consultation Fee (₹)"
@@ -200,9 +208,10 @@ export default function DoctorProfilePage() {
             />
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-[#315F55] mb-2">
                 Available Days *
               </label>
+
               <div className="flex flex-wrap gap-2">
                 {DAYS.map((day) => (
                   <button
@@ -211,8 +220,8 @@ export default function DoctorProfilePage() {
                     onClick={() => toggleDay(day)}
                     className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
                       form.availableDays?.includes(day)
-                        ? "bg-primary-600 text-white border-primary-600"
-                        : "bg-white text-gray-600 border-gray-200 hover:border-primary-300"
+                        ? "bg-[#315F55] text-white border-[#315F55]"
+                        : "bg-[#F8FAF8] text-[#526E64] border-[#DCE8E1] hover:border-[#6B9B89] hover:bg-[#E8EFEB]"
                     }`}
                   >
                     {day}
@@ -222,12 +231,23 @@ export default function DoctorProfilePage() {
             </div>
 
             {error && (
-              <div className="p-3 rounded-xl bg-red-50 text-red-600 text-sm">{error}</div>
+              <div className="p-3 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm">
+                {error}
+              </div>
             )}
 
-            <Button className="w-full" size="lg" onClick={handleSave} disabled={saving}>
+            <Button
+              className="w-full !bg-[#315F55] hover:!bg-[#264C43] !text-white !border-[#315F55] disabled:!bg-[#9AA69F]"
+              size="lg"
+              onClick={handleSave}
+              disabled={saving}
+            >
               <Save className="w-5 h-5" />
-              {saved ? "Profile Saved! Redirecting..." : saving ? "Saving..." : "Save Profile"}
+              {saved
+                ? "Profile Saved! Redirecting..."
+                : saving
+                ? "Saving..."
+                : "Save Profile"}
             </Button>
           </Card>
         </div>

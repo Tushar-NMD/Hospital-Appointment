@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
@@ -69,12 +70,42 @@ export default function DoctorDashboardPage() {
       : appointments.filter((a) => a.status === filter);
 
   const statCards = [
-    { label: "Total Today", value: stats.total, icon: Users, color: "bg-blue-100 text-blue-600" },
-    { label: "Waiting", value: stats.waiting, icon: AlertCircle, color: "bg-yellow-100 text-yellow-600" },
-    { label: "Confirmed", value: stats.confirmed, icon: Clock, color: "bg-indigo-100 text-indigo-600" },
-    { label: "In Progress", value: stats.inProgress, icon: Calendar, color: "bg-purple-100 text-purple-600" },
-    { label: "Completed", value: stats.completed, icon: CheckCircle, color: "bg-green-100 text-green-600" },
-    { label: "Cancelled", value: stats.cancelled, icon: XCircle, color: "bg-red-100 text-red-600" },
+    {
+      label: "Total Today",
+      value: stats.total,
+      icon: Users,
+      color: "bg-[#E1EBE4] text-[#315F55]",
+    },
+    {
+      label: "Waiting",
+      value: stats.waiting,
+      icon: AlertCircle,
+      color: "bg-[#F3EEDC] text-[#8A7440]",
+    },
+    {
+      label: "Confirmed",
+      value: stats.confirmed,
+      icon: Clock,
+      color: "bg-[#E5ECE8] text-[#526E64]",
+    },
+    {
+      label: "In Progress",
+      value: stats.inProgress,
+      icon: Calendar,
+      color: "bg-[#E8EFEB] text-[#526E64]",
+    },
+    {
+      label: "Completed",
+      value: stats.completed,
+      icon: CheckCircle,
+      color: "bg-[#DCECE2] text-[#347451]",
+    },
+    {
+      label: "Cancelled",
+      value: stats.cancelled,
+      icon: XCircle,
+      color: "bg-[#F5E7E5] text-[#B45B54]",
+    },
   ];
 
   const filters: { key: FilterStatus; label: string }[] = [
@@ -88,7 +119,7 @@ export default function DoctorDashboardPage() {
 
   return (
     <ProtectedRoute allowedRole="doctor">
-      <div className="min-h-screen bg-gray-50 pt-24 pb-12">
+      <div className="min-h-screen bg-[#F0F4F0] pt-24 pb-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -97,19 +128,24 @@ export default function DoctorDashboardPage() {
           >
             <div>
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center">
-                  <LayoutDashboard className="w-5 h-5 text-primary-600" />
+                <div className="w-10 h-10 bg-[#E1EBE4] rounded-xl flex items-center justify-center">
+                  <LayoutDashboard className="w-5 h-5 text-[#315F55]" />
                 </div>
-                <h1 className="font-display text-3xl font-bold text-gray-900">
+                <h1 className="font-display text-3xl font-bold text-[#243D35]">
                   Doctor Dashboard
                 </h1>
               </div>
-              <p className="text-gray-600">
+              <p className="text-[#6B8278]">
                 Welcome, {user?.name}. Manage your daily patient appointments.
               </p>
             </div>
+
             <Link href="/doctor/profile">
-              <Button variant="outline" size="sm">
+              <Button
+                variant="outline"
+                size="sm"
+                className="!border-[#6B9B89] !text-[#315F55] hover:!bg-[#E1EBE4]"
+              >
                 <Settings className="w-4 h-4" />
                 Edit Profile
               </Button>
@@ -124,54 +160,64 @@ export default function DoctorDashboardPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05 }}
               >
-                <Card className="p-4">
-                  <div className={`w-8 h-8 rounded-lg ${stat.color} flex items-center justify-center mb-2`}>
+                <Card className="p-4 !border-[#DCE8E1]">
+                  <div
+                    className={`w-8 h-8 rounded-lg ${stat.color} flex items-center justify-center mb-2`}
+                  >
                     <stat.icon className="w-4 h-4" />
                   </div>
-                  <div className="text-2xl font-bold text-gray-900">{stat.value}</div>
-                  <div className="text-xs text-gray-500">{stat.label}</div>
+                  <div className="text-2xl font-bold text-[#243D35]">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs text-[#6B8278]">{stat.label}</div>
                 </Card>
               </motion.div>
             ))}
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4 mb-6">
-            <Card className="p-4 flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center">
+            <Card className="p-4 flex items-center gap-4 !border-[#DCE8E1]">
+              <div className="w-10 h-10 rounded-xl bg-[#F3EEDC] text-[#8A7440] flex items-center justify-center">
                 <CreditCard className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-2xl font-bold text-gray-900">{stats.paymentPending}</p>
-                <p className="text-sm text-gray-500">Payments Pending</p>
+                <p className="text-2xl font-bold text-[#243D35]">
+                  {stats.paymentPending}
+                </p>
+                <p className="text-sm text-[#6B8278]">Payments Pending</p>
               </div>
             </Card>
-            <Card className="p-4 flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-green-100 text-green-600 flex items-center justify-center">
+
+            <Card className="p-4 flex items-center gap-4 !border-[#DCE8E1]">
+              <div className="w-10 h-10 rounded-xl bg-[#DCECE2] text-[#347451] flex items-center justify-center">
                 <IndianRupee className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-2xl font-bold text-[#243D35]">
                   {formatCurrency(stats.paymentCollected)}
                 </p>
-                <p className="text-sm text-gray-500">Collected Today</p>
+                <p className="text-sm text-[#6B8278]">Collected Today</p>
               </div>
             </Card>
           </div>
 
-          <Card className="p-4 mb-6">
+          <Card className="p-4 mb-6 !border-[#DCE8E1]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <Calendar className="w-5 h-5 text-primary-600" />
+                <Calendar className="w-5 h-5 text-[#315F55]" />
                 <div>
                   <input
                     type="date"
                     value={selectedDate}
                     onChange={(e) => setSelectedDate(e.target.value)}
-                    className="px-3 py-1.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    className="px-3 py-1.5 rounded-lg border border-[#C7D9CE] bg-[#F8FAF8] text-[#315F55] text-sm focus:outline-none focus:ring-2 focus:ring-[#6B9B89]"
                   />
-                  <p className="text-xs text-gray-500 mt-1">{formatDate(selectedDate)}</p>
+                  <p className="text-xs text-[#6B8278] mt-1">
+                    {formatDate(selectedDate)}
+                  </p>
                 </div>
               </div>
+
               <div className="flex flex-wrap gap-2">
                 {filters.map((f) => (
                   <button
@@ -179,8 +225,8 @@ export default function DoctorDashboardPage() {
                     onClick={() => setFilter(f.key)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                       filter === f.key
-                        ? "bg-primary-600 text-white"
-                        : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                        ? "bg-[#315F55] text-white shadow-sm"
+                        : "bg-[#E8EFEB] text-[#526E64] hover:bg-[#DCE8E1]"
                     }`}
                   >
                     {f.label}
@@ -191,18 +237,18 @@ export default function DoctorDashboardPage() {
           </Card>
 
           <div>
-            <h2 className="font-display font-semibold text-lg text-gray-900 mb-4">
+            <h2 className="font-display font-semibold text-lg text-[#243D35] mb-4">
               Patient Queue (Serial Order)
             </h2>
 
             {loading ? (
               <div className="flex justify-center py-20">
-                <Loader2 className="w-8 h-8 text-primary-600 animate-spin" />
+                <Loader2 className="w-8 h-8 text-[#315F55] animate-spin" />
               </div>
             ) : filtered.length === 0 ? (
-              <Card className="p-12 text-center">
-                <Users className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                <p className="text-gray-500">
+              <Card className="p-12 text-center !border-[#DCE8E1]">
+                <Users className="w-12 h-12 text-[#A5B8AC] mx-auto mb-4" />
+                <p className="text-[#6B8278]">
                   No appointments for this date
                   {filter !== "all" ? ` with status "${filter}"` : ""}.
                 </p>

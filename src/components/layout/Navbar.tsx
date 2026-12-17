@@ -1,245 +1,456 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
 import {
-  Cross,
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+} from "framer-motion";
+import {
+  HeartPulse,
   Menu,
   X,
   LogOut,
-  LayoutDashboard,
+  ChevronDown,
+  ArrowUpRight,
 } from "lucide-react";
-import Button from "@/components/ui/Button";
+
 import Avatar from "@/components/ui/Avatar";
 import { useApp } from "@/context/AppContext";
 import { cn } from "@/lib/utils";
 
-const navLinks = [
+const sectionLinks = [
   { href: "/#home", label: "Home" },
-  { href: "/#features", label: "Features" },
+  { href: "/#features", label: "Our services" },
   { href: "/#testimonials", label: "Testimonials" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/#faq", label: "FAQs" },
 ];
+
+const roleLinks = {
+  patient: [
+    { href: "/patient/doctors", label: "Find doctors" },
+    { href: "/patient/appointments", label: "My appointments" },
+    { href: "/patient/profile", label: "My profile" },
+  ],
+  doctor: [
+    { href: "/doctor/dashboard", label: "Dashboard" },
+    { href: "/doctor/profile", label: "My profile" },
+  ],
+};
+
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8276] focus-visible:ring-offset-4";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+
   const { user, logout } = useApp();
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 12);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const dashboardLink =
-    user?.role === "doctor" ? "/doctor/dashboard" : "/patient/doctors";
-  const profileLink =
-    user?.role === "doctor" ? "/doctor/profile" : "/patient/profile";
+  useEffect(() => {
+    setIsOpen(false);
+    setProfileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        setProfileOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  const appLinks = user
+    ? user.role === "doctor"
+      ? roleLinks.doctor
+      : roleLinks.patient
+    : [];
+
+  const pageLinks = pathname === "/" ? sectionLinks : [];
+
+  const profileHref =
+    user?.role === "doctor"
+      ? "/doctor/profile"
+      : "/patient/profile";
+
+  const closeMenus = () => {
+    setIsOpen(false);
+    setProfileOpen(false);
+  };
+
+  const handleLogout = () => {
+    closeMenus();
+    logout();
+  };
+
+  const activeLink = (href: string) => {
+    if (href.startsWith("/#")) {
+      return false;
+    }
+
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const navLinkClass = (active: boolean) =>
+    cn(
+      "relative rounded-full px-4 py-2.5 text-[13px] font-medium transition-colors duration-200",
+      "hover:bg-[#EAEDE5] hover:text-[#1E4545]",
+      active ? "text-[#1E4545]" : "text-[#697872]",
+      focusRing
+    );
+
+  const renderLinks = (links: typeof sectionLinks) =>
+    links.map((link) => {
+      const active = activeLink(link.href);
+
+      return (
+        <Link
+          key={link.href}
+          href={link.href}
+          onClick={closeMenus}
+          aria-current={active ? "page" : undefined}
+          className={navLinkClass(active)}
+        >
+          {link.label}
+
+          {active && (
+            <motion.span
+              layoutId="navbar-active-indicator"
+              className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#4D8276]"
+              transition={{
+                duration: reduceMotion ? 0 : 0.2,
+              }}
+            />
+          )}
+        </Link>
+      );
+    });
 
   return (
-    <nav
+    <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled || !isHome
-          ? "bg-white/95 backdrop-blur-md shadow-md py-3"
-          : "bg-transparent py-5"
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        scrolled
+          ? "border-b border-[#E3E6DE] bg-[#F7F6F2]/95 shadow-[0_5px_25px_rgba(25,49,40,0.05)] backdrop-blur-xl"
+          : "border-b border-[#E9E9E2] bg-[#F7F6F2]"
       )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 bg-primary-600 rounded-md flex items-center justify-center shadow-lg shadow-primary-600/30 group-hover:scale-105 transition-transform">
-              <Cross className="w-5 h-5 text-white" fill="white" />
-            </div>
-            <span
-              className={cn(
-                "font-display font-bold text-xl",
-                scrolled || !isHome ? "text-gray-900" : "text-white"
-              )}
-            >
-              Med<span className="text-primary-400">Care</span>
-            </span>
-          </Link>
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14"
+      >
+        {/* BRAND */}
+        <Link
+          href="/"
+          onClick={closeMenus}
+          className={cn(
+            "group flex shrink-0 items-center gap-3 rounded-lg",
+            focusRing
+          )}
+        >
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1E4545] text-white transition-transform duration-300 group-hover:rotate-[-8deg]">
+            <HeartPulse size={21} strokeWidth={1.8} />
+          </span>
 
-          {isHome && (
-            <div className="hidden md:flex items-center gap-8">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
+          <span className="flex flex-col">
+            <span className="font-display text-[22px] font-bold leading-none tracking-[-0.055em] text-[#172D35]">
+              MedCare<span className="text-[#4D8276]">.</span>
+            </span>
+
+            <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.19em] text-[#89958C]">
+              Healthcare simplified
+            </span>
+          </span>
+        </Link>
+
+        {/* DESKTOP NAVIGATION */}
+        <div className="hidden items-center rounded-full border border-[#E5E7DF] bg-white/70 p-1 lg:flex">
+          {renderLinks(pageLinks.length ? pageLinks : appLinks)}
+        </div>
+
+        {/* DESKTOP ACTIONS */}
+        <div className="hidden items-center gap-3 lg:flex">
+          {user ? (
+            <>
+              {pageLinks.length > 0 && (
+                <Link
+                  href={appLinks[0].href}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1E4545] px-5 py-3 text-[13px] font-semibold text-white transition hover:bg-[#163737] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8276] focus-visible:ring-offset-4"
+                >
+                  {user.role === "doctor"
+                    ? "Open dashboard"
+                    : "Find a doctor"}
+                  <ArrowUpRight size={16} />
+                </Link>
+              )}
+
+              {/* PROFILE DROPDOWN */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setProfileOpen((open) => !open)}
+                  aria-expanded={profileOpen}
+                  aria-haspopup="menu"
                   className={cn(
-                    "text-sm font-medium transition-colors hover:text-primary-400",
-                    scrolled ? "text-gray-700" : "text-white/90"
+                    "flex items-center gap-2 rounded-full border border-[#E2E6DE] bg-white py-1.5 pl-1.5 pr-3 transition hover:border-[#BACBC1] hover:bg-[#FAFBF8]",
+                    focusRing
                   )}
                 >
-                  {link.label}
-                </a>
-              ))}
-            </div>
+                  <Avatar
+                    src={user.photo}
+                    name={user.name}
+                    size="sm"
+                    className="rounded-full"
+                  />
+
+                  <span className="max-w-[105px] truncate text-[13px] font-semibold text-[#29433E]">
+                    {user.name}
+                  </span>
+
+                  <ChevronDown
+                    size={15}
+                    className={cn(
+                      "text-[#819087] transition-transform",
+                      profileOpen && "rotate-180"
+                    )}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {profileOpen && (
+                    <motion.div
+                      initial={{
+                        opacity: 0,
+                        y: 8,
+                        scale: 0.97,
+                      }}
+                      animate={{
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                      }}
+                      exit={{
+                        opacity: 0,
+                        y: 8,
+                        scale: 0.97,
+                      }}
+                      transition={{
+                        duration: reduceMotion ? 0 : 0.16,
+                      }}
+                      role="menu"
+                      className="absolute right-0 top-[calc(100%+12px)] w-60 overflow-hidden rounded-2xl border border-[#E4E7DF] bg-[#FDFDFB] p-2 shadow-[0_18px_50px_rgba(23,45,53,0.12)]"
+                    >
+                      <div className="border-b border-[#ECEEE8] px-3 py-3">
+                        <p className="truncate text-sm font-semibold text-[#243E36]">
+                          {user.name}
+                        </p>
+                        <p className="mt-1 text-xs capitalize text-[#849088]">
+                          {user.role} account
+                        </p>
+                      </div>
+
+                      <Link
+                        href={profileHref}
+                        onClick={closeMenus}
+                        role="menuitem"
+                        className="mt-1 flex items-center rounded-xl px-3 py-3 text-sm font-medium text-[#52665D] transition hover:bg-[#EEF2EC] hover:text-[#1E4545]"
+                      >
+                        My profile
+                      </Link>
+
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        role="menuitem"
+                        className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-[#A34E48] transition hover:bg-[#FBEEEE]"
+                      >
+                        <LogOut size={16} />
+                        Sign out
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/auth/login?role=doctor"
+                className={cn(
+                  "rounded-full px-4 py-3 text-[13px] font-medium text-[#697872] transition hover:text-[#1E4545]",
+                  focusRing
+                )}
+              >
+                For doctors
+              </Link>
+
+              <Link
+                href="/auth/login?role=patient"
+                className={cn(
+                  "rounded-full border border-[#DCE2D9] bg-white px-5 py-3 text-[13px] font-semibold text-[#29433E] transition hover:border-[#9EB7A8]",
+                  focusRing
+                )}
+              >
+                Log in
+              </Link>
+
+              <Link
+                href="/auth/register?role=patient"
+                className={cn(
+                  "group inline-flex items-center gap-2 rounded-full bg-[#1E4545] px-5 py-3 text-[13px] font-semibold text-white transition hover:bg-[#163737]",
+                  focusRing
+                )}
+              >
+                Book appointment
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </Link>
+            </>
           )}
-
-          <div className="hidden md:flex items-center gap-3">
-            {user ? (
-              <>
-                {user.role === "patient" && (
-                  <>
-                    <Link href="/patient/doctors">
-                      <Button
-                        variant={pathname.startsWith("/patient/doctors") ? "primary" : "ghost"}
-                        size="sm"
-                        className={!pathname.startsWith("/patient/doctors") && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
-                      >
-                        Find Doctors
-                      </Button>
-                    </Link>
-                    <Link href="/patient/appointments">
-                      <Button
-                        variant={pathname.startsWith("/patient/appointments") ? "primary" : "ghost"}
-                        size="sm"
-                        className={!pathname.startsWith("/patient/appointments") && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
-                      >
-                        My Appointments
-                      </Button>
-                    </Link>
-                    <Link href="/patient/profile">
-                      <Button
-                        variant={pathname === "/patient/profile" ? "primary" : "ghost"}
-                        size="sm"
-                        className={pathname !== "/patient/profile" && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
-                      >
-                        Profile
-                      </Button>
-                    </Link>
-                  </>
-                )}
-                {user.role === "doctor" && (
-                  <>
-                    <Link href="/doctor/dashboard">
-                      <Button
-                        variant={pathname === "/doctor/dashboard" ? "primary" : "ghost"}
-                        size="sm"
-                        className={pathname !== "/doctor/dashboard" && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
-                      >
-                        <LayoutDashboard className="w-4 h-4" />
-                        Dashboard
-                      </Button>
-                    </Link>
-                    <Link href="/doctor/profile">
-                      <Button
-                        variant={pathname === "/doctor/profile" ? "primary" : "ghost"}
-                        size="sm"
-                        className={pathname !== "/doctor/profile" && (scrolled || !isHome) ? "" : "text-white hover:bg-white/20 border border-white/30"}
-                      >
-                        Profile
-                      </Button>
-                    </Link>
-                  </>
-                )}
-                <Link
-                  href={profileLink}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-gray-100 hover:bg-gray-200 transition-colors"
-                >
-                  <Avatar src={user.photo} name={user.name} size="sm" className="rounded-md" />
-                  <span className="text-sm font-medium text-gray-700">{user.name}</span>
-                </Link>
-                <Button variant="ghost" size="sm" onClick={logout}>
-                  <LogOut className="w-4 h-4" />
-                </Button>
-              </>
-            ) : (
-              <>
-                <Link href="/auth/login?role=patient">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className={
-                      scrolled || !isHome
-                        ? "bg-primary-100 text-primary-700 border border-primary-200 hover:bg-primary-200"
-                        : "bg-primary-800/80 text-primary-50 border border-primary-400/40 hover:bg-primary-700"
-                    }
-                  >
-                    Patient Login
-                  </Button>
-                </Link>
-                <Link href="/auth/login?role=doctor">
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    className={
-                      scrolled || !isHome
-                        ? ""
-                        : "border border-primary-400/50 shadow-lg shadow-primary-950/30"
-                    }
-                  >
-                    Doctor Login
-                  </Button>
-                </Link>
-              </>
-            )}
-          </div>
-
-          <button
-            className="md:hidden p-2"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? (
-              <X className={cn("w-6 h-6", scrolled || !isHome ? "text-gray-900" : "text-white")} />
-            ) : (
-              <Menu className={cn("w-6 h-6", scrolled || !isHome ? "text-gray-900" : "text-white")} />
-            )}
-          </button>
         </div>
-      </div>
 
-      <AnimatePresence>
+        {/* MOBILE MENU BUTTON */}
+        <button
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          className={cn(
+            "flex h-11 w-11 items-center justify-center rounded-full border border-[#E1E5DD] bg-white text-[#29433E] transition hover:bg-[#EAEDE5] lg:hidden",
+            focusRing
+          )}
+        >
+          {isOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
+      </nav>
+
+      {/* MOBILE MENU */}
+      <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t shadow-lg"
+            id="mobile-menu"
+            initial={{
+              opacity: 0,
+              height: 0,
+            }}
+            animate={{
+              opacity: 1,
+              height: "auto",
+            }}
+            exit={{
+              opacity: 0,
+              height: 0,
+            }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.22,
+              ease: "easeInOut",
+            }}
+            className="overflow-hidden border-t border-[#E5E7DF] bg-[#F7F6F2] lg:hidden"
           >
-            <div className="px-4 py-4 space-y-3">
-              {isHome &&
-                navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="block py-2 text-gray-700 font-medium"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {link.label}
-                  </a>
-                ))}
+            <div className="mx-auto flex max-h-[calc(100dvh-76px)] max-w-[1440px] flex-col overflow-y-auto px-5 py-5 sm:px-8">
+
+              <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#94A098]">
+                Navigation
+              </p>
+
+              <div className="flex flex-col gap-1">
+                {renderLinks(pageLinks.length ? pageLinks : appLinks)}
+              </div>
+
+              <div className="my-5 border-t border-[#E1E5DD]" />
+
               {user ? (
                 <>
-                  <Link href={dashboardLink} onClick={() => setIsOpen(false)}>
-                    <Button className="w-full">Dashboard</Button>
+                  <div className="flex items-center gap-3 rounded-2xl bg-white p-4">
+                    <Avatar
+                      src={user.photo}
+                      name={user.name}
+                      size="md"
+                      className="rounded-full"
+                    />
+
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-[#29433E]">
+                        {user.name}
+                      </p>
+                      <p className="mt-1 text-xs capitalize text-[#89958C]">
+                        {user.role} account
+                      </p>
+                    </div>
+                  </div>
+
+                  <Link
+                    href={profileHref}
+                    onClick={closeMenus}
+                    className="mt-3 rounded-xl px-4 py-3 text-sm font-medium text-[#52665D] hover:bg-white"
+                  >
+                    My profile
                   </Link>
-                  <Button variant="outline" className="w-full" onClick={logout}>
-                    Logout
-                  </Button>
+
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="mt-2 flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-[#A34E48] hover:bg-[#FBEEEE]"
+                  >
+                    <LogOut size={17} />
+                    Sign out
+                  </button>
                 </>
               ) : (
                 <>
-                  <Link href="/auth/login?role=patient" className="block" onClick={() => setIsOpen(false)}>
-                    <Button
-                      variant="ghost"
-                      className="w-full bg-primary-100 text-primary-700 border border-primary-200 hover:bg-primary-200"
-                    >
-                      Patient Login
-                    </Button>
+                  <Link
+                    href="/auth/login?role=doctor"
+                    onClick={closeMenus}
+                    className="rounded-xl px-4 py-3 text-sm font-medium text-[#52665D] hover:bg-white"
+                  >
+                    For doctors
                   </Link>
-                  <Link href="/auth/login?role=doctor" className="block" onClick={() => setIsOpen(false)}>
-                    <Button variant="primary" className="w-full">
-                      Doctor Login
-                    </Button>
+
+                  <Link
+                    href="/auth/login?role=patient"
+                    onClick={closeMenus}
+                    className="rounded-xl px-4 py-3 text-sm font-medium text-[#52665D] hover:bg-white"
+                  >
+                    Log in
+                  </Link>
+
+                  <Link
+                    href="/auth/register?role=patient"
+                    onClick={closeMenus}
+                    className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#1E4545] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#163737]"
+                  >
+                    Book appointment
+                    <ArrowUpRight size={17} />
                   </Link>
                 </>
               )}
@@ -247,6 +458,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </header>
   );
 }

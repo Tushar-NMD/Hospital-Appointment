@@ -1,12 +1,18 @@
+
 "use client";
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Cross, Stethoscope, User, Eye, EyeOff } from "lucide-react";
-import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
+import {
+  HeartPulse,
+  Stethoscope,
+  UserRound,
+  Eye,
+  EyeOff,
+  ArrowLeft,
+} from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { UserRole } from "@/types";
 
@@ -20,255 +26,317 @@ export default function AuthForm({ mode }: AuthFormProps) {
   const role = (searchParams.get("role") as UserRole) || "patient";
   const { login, register } = useApp();
 
+  const isDoctor = role === "doctor";
+
   const [form, setForm] = useState({
     name: "",
     email: "",
     password: "",
-    phone: "",
-    photo: "",
   });
+
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  const isDoctor = role === "doctor";
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    setLoading(true);
 
-    if (mode === "login") {
-      if (!form.email || !form.password) {
-        setError("Please fill in all fields");
-        setLoading(false);
+    if (!form.email.trim() || !form.password) {
+      setError("Please fill in all required fields.");
+      return;
+    }
+
+    if (form.password.length !== 5) {
+      setError("Password must be exactly 5 characters.");
+      return;
+    }
+
+    if (mode === "register") {
+      if (!form.name.trim()) {
+        setError("Please enter your full name.");
         return;
       }
-      if (form.password.length !== 5) {
-        setError("Password must be exactly 5 characters");
-        setLoading(false);
+
+      if (form.name.trim().length < 5) {
+        setError("Name must be at least 5 characters.");
         return;
-      }
-      const result = await login(form.email, form.password, role);
-      if (result.success) {
-        router.push(isDoctor ? "/doctor/dashboard" : "/patient/doctors");
-      } else {
-        setError(result.message);
-      }
-    } else {
-      if (!form.name || !form.email || !form.password || !form.phone) {
-        setError("Please fill in all fields");
-        setLoading(false);
-        return;
-      }
-      if (form.name.length < 5 || form.name.length > 20) {
-        setError("Name must be 5-20 characters");
-        setLoading(false);
-        return;
-      }
-      const phoneDigits = form.phone.replace(/\D/g, "");
-      if (phoneDigits.length !== 10) {
-        setError("Phone must be exactly 10 digits");
-        setLoading(false);
-        return;
-      }
-      if (form.password.length !== 5) {
-        setError("Password must be exactly 5 characters");
-        setLoading(false);
-        return;
-      }
-      // Generate default avatar URL instead of requiring photo upload
-      const defaultPhoto = `https://ui-avatars.com/api/?name=${encodeURIComponent(form.name)}&size=200&background=4F46E5&color=fff&bold=true`;
-      
-      const result = await register({
-        name: form.name,
-        email: form.email,
-        password: form.password,
-        phone: `+91${phoneDigits}`,
-        photo: defaultPhoto,
-        role,
-      });
-      if (result.success) {
-        setError("");
-        setSuccess(true);
-        setForm({ name: "", email: "", password: "", phone: "", photo: "" });
-        setTimeout(() => {
-          router.push(`/auth/login?role=${role}`);
-        }, 2000);
-      } else {
-        setError(result.message);
       }
     }
-    setLoading(false);
+
+    setLoading(true);
+
+    try {
+      if (mode === "login") {
+        const result = await login(form.email.trim(), form.password, role);
+
+        if (result.success) {
+          router.push(
+            isDoctor ? "/doctor/dashboard" : "/patient/doctors"
+          );
+          return;
+        }
+
+        setError(result.message);
+      } else {
+        const defaultPhoto = `https://ui-avatars.com/api/?name=${encodeURIComponent(
+          form.name.trim()
+        )}&size=200&background=315F55&color=fff&bold=true`;
+
+        const result = await register({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          password: form.password,
+          phone: "",
+          photo: defaultPhoto,
+          role,
+        });
+
+        if (result.success) {
+          setSuccess(true);
+          setForm({ name: "", email: "", password: "" });
+
+          setTimeout(() => {
+            router.push(`/auth/login?role=${role}`);
+          }, 2000);
+
+          return;
+        }
+
+        setError(result.message);
+      }
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
+  const inputClass =
+    "w-full rounded-xl bg-[#F7F6F2] px-4 py-3.5 text-sm text-[#172D35] outline-none transition-all placeholder:text-[#A0AAA3] focus:bg-white focus:ring-2 focus:ring-[#315F55]/20";
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 via-white to-accent-50 px-4 py-24">
+    <main className="flex min-h-screen items-center justify-center bg-[#F7F6F2] px-5 py-12">
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md"
+        transition={{ duration: 0.5 }}
+        className="w-full max-w-[420px]"
       >
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-primary-600 rounded-md shadow-lg shadow-primary-600/30 mb-4">
-            {isDoctor ? (
-              <Stethoscope className="w-7 h-7 text-white" />
-            ) : (
-              <User className="w-7 h-7 text-white" />
-            )}
-          </div>
-          <h1 className="font-display text-2xl font-bold text-gray-900">
-            {mode === "login" ? "Welcome Back" : "Create Account"}
-          </h1>
-          <p className="text-gray-600 mt-1">
-            {isDoctor ? "Doctor" : "Patient"}{" "}
-            {mode === "login" ? "Login" : "Registration"}
-          </p>
+
+        {/* BRAND */}
+        <div className="mb-10 text-center">
+          <Link href="/" className="inline-flex items-center gap-2">
+           
+
+            <span className="font-display text-2xl font-bold text-[#172D35]">
+              Med<span className="text-[#4D8276]">Care</span>
+            </span>
+          </Link>
         </div>
 
-        <div className="bg-white rounded-md shadow-xl border border-gray-100 p-8">
-          <div className="flex gap-2 mb-6 p-1 bg-gray-100 rounded-md">
-            <Link
-              href={`/auth/${mode}?role=patient`}
-              className={`flex-1 py-2 text-center text-sm font-medium rounded-md transition-all ${
-                !isDoctor
-                  ? "bg-white text-primary-600 shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
-              }`}
-            >
-              Patient
-            </Link>
-            <Link
-              href={`/auth/${mode}?role=doctor`}
-              className={`flex-1 py-2 text-center text-sm font-medium rounded-md transition-all ${
-                isDoctor
-                  ? "bg-white text-primary-600 shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
-              }`}
-            >
-              Doctor
-            </Link>
+        {/* HEADING */}
+        <div className="mb-9 text-center">
+          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E8EFEB] text-[#315F55]">
+            {isDoctor ? (
+              <Stethoscope size={27} strokeWidth={1.7} />
+            ) : (
+              <UserRound size={27} strokeWidth={1.7} />
+            )}
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {mode === "register" && (
-              <Input
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-[#172D35]">
+            {mode === "login"
+              ? "Sign in to your account"
+              : "Create your account"}
+          </h1>
+        </div>
+
+        {/* ROLE SELECTOR */}
+        <div className="mb-7 grid grid-cols-2 gap-3">
+          <Link
+            href={`/auth/${mode}?role=patient`}
+            className={`flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition-all ${
+              !isDoctor
+                ? "bg-[#315F55] text-white"
+                : "bg-[#E8EFEB] text-[#64776F] hover:text-[#315F55]"
+            }`}
+          >
+            <UserRound size={17} />
+            Patient
+          </Link>
+
+          <Link
+            href={`/auth/${mode}?role=doctor`}
+            className={`flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition-all ${
+              isDoctor
+                ? "bg-[#315F55] text-white"
+                : "bg-[#E8EFEB] text-[#64776F] hover:text-[#315F55]"
+            }`}
+          >
+            <Stethoscope size={17} />
+            Doctor
+          </Link>
+        </div>
+
+        {/* FORM */}
+        <form onSubmit={handleSubmit} className="space-y-5">
+
+          {mode === "register" && (
+            <div>
+              <label
+                htmlFor="name"
+                className="mb-2 block text-sm font-semibold text-[#263F38]"
+              >
+                Full Name
+              </label>
+
+              <input
                 id="name"
-                label="Full Name"
+                type="text"
                 placeholder={isDoctor ? "Dr. John Smith" : "John Smith"}
                 value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value.slice(0, 20) })}
-                required
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    name: e.target.value.slice(0, 20),
+                  })
+                }
                 maxLength={20}
-              />
-            )}
-            <Input
-              id="email"
-              label="Email Address"
-              type="email"
-              placeholder="you@example.com"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              required
-            />
-            {mode === "register" && (
-              <Input
-                id="phone"
-                label="Phone Number"
-                placeholder="9876543210"
-                value={form.phone}
-                onChange={(e) => {
-                  const val = e.target.value.replace(/\D/g, "").slice(0, 10);
-                  setForm({ ...form, phone: val });
-                }}
                 required
+                className={inputClass}
               />
-            )}
-            <div className="relative">
-              <Input
-                id="password"
-                label="Password"
-                type={showPassword ? "text" : "password"}
-                placeholder="5 characters"
-                value={form.password}
-                onChange={(e) => setForm({ ...form, password: e.target.value.slice(0, 5) })}
-                required
-                maxLength={5}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-[38px] text-gray-400 hover:text-gray-600"
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-
-            {error && (
-              <div className="p-3 rounded-md bg-red-50 text-red-600 text-sm border border-red-100">
-                {error}
-              </div>
-            )}
-
-            {success && (
-              <div className="p-3 rounded-md bg-green-50 text-green-600 text-sm border border-green-100">
-                ✓ Registration successful! Redirecting to login...
-              </div>
-            )}
-
-            <Button type="submit" className="w-full" size="lg" disabled={loading}>
-              {loading
-                ? "Please wait..."
-                : mode === "login"
-                ? "Sign In"
-                : "Create Account"}
-            </Button>
-          </form>
-
-          {mode === "login" && (
-            <div className="mt-4 p-3 bg-gray-50 rounded-md text-xs text-gray-500">
-              <p className="font-medium text-gray-700 mb-1">Demo Credentials:</p>
-              {isDoctor ? (
-                <p>doctor@medcare.com / 12345</p>
-              ) : (
-                <p>patient@medcare.com / 12345</p>
-              )}
             </div>
           )}
 
-          <p className="text-center text-sm text-gray-600 mt-6">
-            {mode === "login" ? (
-              <>
-                Don&apos;t have an account?{" "}
-                <Link
-                  href={`/auth/register?role=${role}`}
-                  className="text-primary-600 font-semibold hover:underline"
-                >
-                  Register
-                </Link>
-              </>
-            ) : (
-              <>
-                Already have an account?{" "}
-                <Link
-                  href={`/auth/login?role=${role}`}
-                  className="text-primary-600 font-semibold hover:underline"
-                >
-                  Login
-                </Link>
-              </>
-            )}
-          </p>
-        </div>
+          <div>
+            <label
+              htmlFor="email"
+              className="mb-2 block text-sm font-semibold text-[#263F38]"
+            >
+              Email Address
+            </label>
 
-        <p className="text-center mt-6">
-          <Link href="/" className="text-sm text-gray-500 hover:text-primary-600 inline-flex items-center gap-1">
-            <Cross className="w-3 h-3" />
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              value={form.email}
+              onChange={(e) =>
+                setForm({ ...form, email: e.target.value })
+              }
+              required
+              className={inputClass}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="password"
+              className="mb-2 block text-sm font-semibold text-[#263F38]"
+            >
+              Password
+            </label>
+
+            <div className="relative">
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter your password"
+                value={form.password}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    password: e.target.value.slice(0, 5),
+                  })
+                }
+                maxLength={5}
+                required
+                className={`${inputClass} pr-12`}
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#829087] hover:text-[#315F55]"
+              >
+                {showPassword ? (
+                  <EyeOff size={18} />
+                ) : (
+                  <Eye size={18} />
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* ERROR */}
+          {error && (
+            <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
+              {error}
+            </p>
+          )}
+
+          {/* SUCCESS */}
+          {success && (
+            <p className="rounded-xl bg-[#E8EFEB] px-4 py-3 text-sm text-[#315F55]">
+              Account created successfully! Redirecting...
+            </p>
+          )}
+
+          {/* SUBMIT BUTTON */}
+          <button
+            type="submit"
+            disabled={loading || success}
+            className="w-full rounded-xl bg-[#315F55] py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#315F55]/15 transition-all duration-300 hover:bg-[#264C43] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading
+              ? "Please wait..."
+              : mode === "login"
+              ? "Sign In"
+              : "Create Account"}
+          </button>
+        </form>
+
+        {/* SWITCH */}
+        <p className="mt-8 text-center text-sm text-[#75827B]">
+          {mode === "login" ? (
+            <>
+              Don&apos;t have an account?{" "}
+              <Link
+                href={`/auth/register?role=${role}`}
+                className="font-semibold text-[#315F55] hover:underline"
+              >
+                Sign Up
+              </Link>
+            </>
+          ) : (
+            <>
+              Already have an account?{" "}
+              <Link
+                href={`/auth/login?role=${role}`}
+                className="font-semibold text-[#315F55] hover:underline"
+              >
+                Sign In
+              </Link>
+            </>
+          )}
+        </p>
+
+        {/* BACK HOME */}
+        <div className="mt-8 text-center">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm text-[#829087] transition-colors hover:text-[#315F55]"
+          >
+            <ArrowLeft size={15} />
             Back to Home
           </Link>
-        </p>
+        </div>
+
       </motion.div>
-    </div>
+    </main>
   );
 }

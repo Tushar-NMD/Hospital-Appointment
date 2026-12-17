@@ -1,87 +1,124 @@
+
 "use client";
 
 import { motion } from "framer-motion";
-import { UserPlus, Search, Calendar, CheckCircle } from "lucide-react";
+import {
+  UserPlus,
+  Search,
+  CalendarDays,
+  CheckCircle2,
+  ArrowRight,
+} from "lucide-react";
 
 const steps = [
   {
     icon: UserPlus,
-    title: "Create Account",
-    description: "Sign up as a patient in seconds with just your basic information",
-    color: "bg-blue-600",
+    title: "Create Your Account",
+    description:
+      "Get started in minutes. Create your patient account with a few basic details.",
   },
   {
     icon: Search,
     title: "Find Your Doctor",
-    description: "Browse through verified doctors, check their profiles and availability",
-    color: "bg-green-600",
+    description:
+      "Explore experienced doctors, compare profiles and find the right specialist.",
   },
   {
-    icon: Calendar,
-    title: "Book Appointment",
-    description: "Select your preferred date and time slot, get instant confirmation",
-    color: "bg-purple-600",
+    icon: CalendarDays,
+    title: "Book Your Visit",
+    description:
+      "Choose a convenient date and available time slot that works for you.",
   },
   {
-    icon: CheckCircle,
-    title: "Visit & Get Care",
-    description: "Arrive on time, consult with your doctor and receive quality healthcare",
-    color: "bg-orange-600",
+    icon: CheckCircle2,
+    title: "Get The Care You Need",
+    description:
+      "Visit your doctor, receive expert guidance and take the next step towards better health.",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="bg-[#F7F6F2] py-20 sm:py-24">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+
+        {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          transition={{ duration: 0.6 }}
+          className="mx-auto mb-16 max-w-2xl text-center"
         >
-          <span className="text-primary-600 font-semibold text-sm uppercase tracking-wider">
+          <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#4D8276]">
             Simple Process
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-2 mb-4">
-            How It Works
+
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-[#172D35] sm:text-4xl lg:text-5xl">
+            Better healthcare,
+            <br />
+            <span className="font-serif italic font-normal text-[#4D8276]">
+              made simple.
+            </span>
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-            Getting quality healthcare is just four simple steps away
+
+          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-[#687A7B]">
+            From finding the right specialist to booking your visit,
+            getting quality healthcare has never been easier.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {steps.map((step, index) => (
-            <motion.div
-              key={step.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.15 }}
-              className="relative"
-            >
-              {index < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-16 left-[60%] w-full h-0.5 bg-gradient-to-r from-gray-300 to-transparent" />
-              )}
-              <div className="relative bg-white border-2 border-gray-100 rounded-md p-6 hover:shadow-xl transition-shadow duration-300">
-                <div className="flex flex-col items-center text-center">
-                  <div className={`w-16 h-16 ${step.color} rounded-md flex items-center justify-center mb-4 shadow-lg`}>
-                    <step.icon className="w-8 h-8 text-white" />
+        {/* Steps */}
+        <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+
+          {/* Connecting Line */}
+          <div className="absolute left-[12%] right-[12%] top-10 hidden h-px bg-[#D7E1D9] lg:block" />
+
+          {steps.map((step, index) => {
+            const Icon = step.icon;
+
+            return (
+              <motion.div
+                key={step.title}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.12 }}
+                className="group relative"
+              >
+                <div className="relative h-full rounded-2xl border border-[#E5E5DC] bg-[#FCFBF8] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#A9C2B7] hover:shadow-[0_12px_35px_rgba(23,45,53,0.06)] sm:p-8">
+
+                  {/* Icon and Number */}
+                  <div className="relative z-10 mb-8 flex items-center justify-between">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#DCE7DF] bg-[#E8EFEB] text-[#315F55] transition-all duration-300 group-hover:bg-[#315F55] group-hover:text-white">
+                      <Icon size={27} strokeWidth={1.6} />
+                    </div>
+
+                    <span className="font-serif text-4xl italic text-[#D5DED7]">
+                      0{index + 1}
+                    </span>
                   </div>
-                  <div className="absolute -top-3 -right-3 w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center text-white font-bold shadow-lg">
-                    {index + 1}
-                  </div>
-                  <h3 className="font-display font-semibold text-xl text-gray-900 mb-2">
+
+                  {/* Content */}
+                  <h3 className="mb-3 text-xl font-semibold tracking-tight text-[#172D35]">
                     {step.title}
                   </h3>
-                  <p className="text-gray-600 leading-relaxed">
+
+                  <p className="text-sm leading-7 text-[#7A8984]">
                     {step.description}
                   </p>
+
+                  {/* Bottom Indicator */}
+                  <div className="mt-7 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#4D8276]">
+                    <span>Step {index + 1}</span>
+                    {index < steps.length - 1 && (
+                      <ArrowRight size={14} />
+                    )}
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
