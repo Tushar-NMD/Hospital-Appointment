@@ -124,8 +124,7 @@ export default function DoctorsPage() {
               </h2>
 
               <p className="max-w-sm text-sm leading-6 text-[#75827B]">
-                We couldn't find any doctors matching your search. Try another
-                name or specialization.
+               We couldn&apos;t find any doctors matching your search. Try another
               </p>
             </motion.div>
           ) : (

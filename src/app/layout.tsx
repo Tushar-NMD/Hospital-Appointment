@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description:
     "Book doctor appointments online. Manage patients, track serial numbers, and receive instant email confirmations.",
   icons: {
-    icon: "/logo.svg",
+    icon: "/logo.png",
   },
 };
 

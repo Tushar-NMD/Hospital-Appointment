@@ -153,7 +153,8 @@ export default function PatientAppointmentsPage() {
                 </h2>
 
                 <p className="mx-auto mb-6 max-w-sm text-sm leading-6 text-[#75827B]">
-                  You haven't booked any appointments. Find a doctor and
+                  {/* You haven't booked any appointments. Find a doctor and */}
+                  You haven&apos;t booked any appointments. Find a doctor and
                   schedule your first consultation.
                 </p>
 
