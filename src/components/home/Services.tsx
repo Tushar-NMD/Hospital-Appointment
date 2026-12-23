@@ -1,7 +1,6 @@
-
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Heart,
   Brain,
@@ -73,20 +72,23 @@ const services = [
   },
 ];
 
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
 export default function Services() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       id="services"
       className="overflow-hidden bg-[#F7F6F2] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: EASE_OUT }}
           className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
           <div className="max-w-2xl">
@@ -110,24 +112,46 @@ export default function Services() {
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
-
+        <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service, index) => {
             const Icon = service.icon;
 
             return (
               <motion.div
                 key={service.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.07 }}
-                // className="group border-b border-[#DFE4DC] py-8 first:pt-0 sm:first:pt-8 lg:py-9"
-                className="group py-8 first:pt-0 sm:first:pt-8 lg:py-9"
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.06,
+                  ease: EASE_OUT,
+                }}
+                className="group relative isolate overflow-hidden rounded-2xl px-4 py-8 transition-all duration-300 lg:py-9"
               >
+                {/* Animated top divider drawing left-to-right on scroll */}
+                <motion.span
+                  aria-hidden="true"
+                  initial={reduceMotion ? false : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: index * 0.05,
+                    ease: EASE_OUT,
+                  }}
+                  className="pointer-events-none absolute inset-x-4 top-0 h-px origin-left bg-[#DCE3DC] transition-colors duration-300 group-hover:bg-[#4D8276]"
+                />
+
+                {/* Left-to-right subtle surface fill on hover */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-2xl bg-[#EFF4F0] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                />
+
                 {/* Top Row */}
                 <div className="mb-8 flex items-center justify-between">
-                  <span className="text-xs font-semibold tracking-[0.15em] text-[#A0AAA3]">
+                  <span className="text-xs font-semibold tracking-[0.15em] text-[#A0AAA3] transition-colors duration-300 group-hover:text-[#4D8276]">
                     {service.number}
                   </span>
 
@@ -137,7 +161,7 @@ export default function Services() {
                 </div>
 
                 {/* Content */}
-                <h3 className="text-xl font-semibold tracking-tight text-[#172D35] transition-colors duration-300 group-hover:text-[#4D8276]">
+                <h3 className="text-xl font-semibold tracking-tight text-[#172D35] transition-colors duration-300 group-hover:text-[#315F55]">
                   {service.title}
                 </h3>
 
@@ -163,17 +187,12 @@ export default function Services() {
 
         {/* Bottom Note */}
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={reduceMotion ? false : { opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-        >
-        
-
-        
-        </motion.div>
-
+        />
       </div>
     </section>
   );

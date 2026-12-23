@@ -1,9 +1,8 @@
-
 "use client";
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Star,
   ChevronLeft,
@@ -11,9 +10,13 @@ import {
   Quote,
 } from "lucide-react";
 import { testimonials } from "@/lib/mock-data";
+import { SweepButton } from "@/components/home/SweepAction";
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 export default function Testimonials() {
   const [current, setCurrent] = useState(0);
+  const reduceMotion = useReducedMotion();
 
   const next = () =>
     setCurrent((prev) => (prev + 1) % testimonials.length);
@@ -26,16 +29,15 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="overflow-hidden  bg-[#F7F6F2] py-20 sm:py-10"
+      className="overflow-hidden bg-[#F7F6F2] py-20 sm:py-10"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-
         {/* SECTION HEADING */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: EASE_OUT }}
           className="mx-auto mb-16 max-w-2xl text-center"
         >
           <span className="mb-4 inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#4D8276]">
@@ -56,15 +58,20 @@ export default function Testimonials() {
         </motion.div>
 
         {/* TESTIMONIAL SLIDER */}
-        <div className="relative mx-auto max-w-5xl">
-
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65, ease: EASE_OUT }}
+          className="relative mx-auto max-w-5xl"
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={current}
-              initial={{ opacity: 0, x: 35 }}
+              initial={reduceMotion ? false : { opacity: 0, x: 35 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -35 }}
-              transition={{ duration: 0.4 }}
+              exit={reduceMotion ? undefined : { opacity: 0, x: -35 }}
+              transition={{ duration: 0.4, ease: EASE_OUT }}
               className="relative py-10 sm:py-14"
             >
               {/* QUOTE ICON */}
@@ -92,7 +99,6 @@ export default function Testimonials() {
 
               {/* USER DETAILS */}
               <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5">
-
                 <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-[#D8E5DB]">
                   <Image
                     src={testimonials[current].image}
@@ -118,7 +124,6 @@ export default function Testimonials() {
 
           {/* SLIDER CONTROLS */}
           <div className="mt-9 flex items-center justify-between">
-
             <p className="text-xs font-medium tracking-wider text-[#87918D]">
               <span className="text-[#315F55]">
                 {String(current + 1).padStart(2, "0")}
@@ -128,7 +133,6 @@ export default function Testimonials() {
             </p>
 
             <div className="flex items-center gap-5">
-
               {/* DOTS */}
               <div className="flex items-center gap-2">
                 {testimonials.map((_, i) => (
@@ -146,39 +150,42 @@ export default function Testimonials() {
                 ))}
               </div>
 
-              {/* ARROWS */}
+              {/* ARROWS with left-to-right background sweep on hover & click */}
               <div className="flex items-center gap-2">
-                <button
+                <SweepButton
+                  type="button"
                   onClick={prev}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D7DFD9] text-[#315F55] transition-all duration-300 hover:border-[#315F55] hover:bg-[#315F55] hover:text-white"
+                  hoverFillClass="bg-[#315F55]"
+                  clickFillClass="bg-[#1E4545]"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D7DFD9] bg-transparent text-[#315F55] transition-[color,border-color,transform] duration-300 hover:border-[#315F55] hover:text-white active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315F55] focus-visible:ring-offset-2"
                   aria-label="Previous testimonial"
                 >
                   <ChevronLeft size={19} />
-                </button>
+                </SweepButton>
 
-                <button
+                <SweepButton
+                  type="button"
                   onClick={next}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D7DFD9] text-[#315F55] transition-all duration-300 hover:border-[#315F55] hover:bg-[#315F55] hover:text-white"
+                  hoverFillClass="bg-[#315F55]"
+                  clickFillClass="bg-[#1E4545]"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D7DFD9] bg-transparent text-[#315F55] transition-[color,border-color,transform] duration-300 hover:border-[#315F55] hover:text-white active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315F55] focus-visible:ring-offset-2"
                   aria-label="Next testimonial"
                 >
                   <ChevronRight size={19} />
-                </button>
+                </SweepButton>
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* BOTTOM MESSAGE */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="mt-16 pt-8 text-center"
-        >
-       
-        </motion.div>
-
+        />
       </div>
     </section>
   );

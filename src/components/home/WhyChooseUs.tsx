@@ -1,7 +1,6 @@
-
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Shield,
   Clock,
@@ -50,19 +49,20 @@ const reasons = [
   },
 ];
 
-export default function WhyChooseUs() {
-  return (
-    // <section className="border-t border-[#E5E5DC] bg-[#F7F6F2] py-20 sm:py-24">
-    // <section className="bg-[#F7F6F2] py-12 sm:py-16">
-    <section className="bg-[#F7F6F2] pt-4 pb-20 sm:pt-6 sm:pb-24">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
+export default function WhyChooseUs() {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <section className="bg-[#F7F6F2] pb-20 pt-4 sm:pb-24 sm:pt-6">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
         {/* SECTION HEADING */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: EASE_OUT }}
           className="mx-auto mb-16 max-w-2xl text-center"
         >
           <span className="mb-4 inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#4D8276]">
@@ -90,28 +90,49 @@ export default function WhyChooseUs() {
             return (
               <motion.article
                 key={reason.title}
-                initial={{ opacity: 0, y: 24 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: 0.25 }}
                 transition={{
-                  duration: 0.5,
+                  duration: 0.55,
                   delay: index * 0.08,
+                  ease: EASE_OUT,
                 }}
-                className="group border-t border-[#D8DED5] pt-7"
+                className="group relative pt-7"
               >
+                {/* Animated base line drawing left-to-right on scroll */}
+                <motion.span
+                  aria-hidden="true"
+                  initial={reduceMotion ? false : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: index * 0.07,
+                    ease: EASE_OUT,
+                  }}
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left bg-[#D8DED5]"
+                />
+
+                {/* Accent top border sweep left-to-right on hover */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#315F55] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                />
+
                 {/* ICON AND NUMBER */}
                 <div className="mb-7 flex items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E8EFEB] text-[#315F55] transition-all duration-300 group-hover:bg-[#315F55] group-hover:text-white">
                     <Icon size={22} strokeWidth={1.7} />
                   </div>
 
-                  <span className="font-display text-sm font-medium tracking-wider text-[#A0AAA3]">
+                  <span className="font-display text-sm font-medium tracking-wider text-[#A0AAA3] transition-colors duration-300 group-hover:text-[#4D8276]">
                     0{index + 1}
                   </span>
                 </div>
 
                 {/* CONTENT */}
-                <h3 className="font-display text-lg font-semibold text-[#263F38] transition-colors duration-300 group-hover:text-[#4D8276]">
+                <h3 className="font-display text-lg font-semibold text-[#263F38] transition-colors duration-300 group-hover:text-[#315F55]">
                   {reason.title}
                 </h3>
 
@@ -125,15 +146,12 @@ export default function WhyChooseUs() {
 
         {/* BOTTOM MESSAGE */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="mt-16 flex flex-col items-center justify-center pt-9 text-center sm:flex-row sm:gap-3"
-        >
-         
-        </motion.div>
-
+        />
       </div>
     </section>
   );

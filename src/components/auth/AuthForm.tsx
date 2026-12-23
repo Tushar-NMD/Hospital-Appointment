@@ -128,11 +128,8 @@ export default function AuthForm({ mode }: AuthFormProps) {
         {/* BRAND */}
         <div className="mb-10 text-center">
           <Link href="/" className="inline-flex items-center gap-2">
-           
 
-            <span className="font-display text-2xl font-bold text-[#172D35]">
-              Med<span className="text-[#4D8276]">Care</span>
-            </span>
+
           </Link>
         </div>
 
@@ -157,11 +154,10 @@ export default function AuthForm({ mode }: AuthFormProps) {
         <div className="mb-7 grid grid-cols-2 gap-3">
           <Link
             href={`/auth/${mode}?role=patient`}
-            className={`flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition-all ${
-              !isDoctor
+            className={`flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition-all ${!isDoctor
                 ? "bg-[#315F55] text-white"
                 : "bg-[#E8EFEB] text-[#64776F] hover:text-[#315F55]"
-            }`}
+              }`}
           >
             <UserRound size={17} />
             Patient
@@ -169,11 +165,10 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
           <Link
             href={`/auth/${mode}?role=doctor`}
-            className={`flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition-all ${
-              isDoctor
+            className={`flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition-all ${isDoctor
                 ? "bg-[#315F55] text-white"
                 : "bg-[#E8EFEB] text-[#64776F] hover:text-[#315F55]"
-            }`}
+              }`}
           >
             <Stethoscope size={17} />
             Doctor
@@ -294,8 +289,8 @@ export default function AuthForm({ mode }: AuthFormProps) {
             {loading
               ? "Please wait..."
               : mode === "login"
-              ? "Sign In"
-              : "Create Account"}
+                ? "Sign In"
+                : "Create Account"}
           </button>
         </form>
 

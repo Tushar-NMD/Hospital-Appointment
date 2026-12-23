@@ -1,7 +1,12 @@
-
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import {
   CalendarDays,
   Users,
@@ -11,6 +16,7 @@ import {
   Activity,
   ArrowUpRight,
 } from "lucide-react";
+import { SweepLink } from "@/components/home/SweepAction";
 
 const features = [
   {
@@ -57,20 +63,36 @@ const features = [
   },
 ];
 
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
 export default function Features() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const ringRotate = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reduceMotion ? [0, 0] : [0, 35]
+  );
+
   return (
     <section
+      ref={sectionRef}
       id="features"
       className="overflow-hidden bg-[#F7F6F2] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: EASE_OUT }}
           className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
           <div className="max-w-2xl">
@@ -95,17 +117,19 @@ export default function Features() {
 
         {/* Featured Layout */}
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-
           {/* Featured Main Feature */}
           <motion.div
-            initial={{ opacity: 0, x: -25 }}
+            initial={reduceMotion ? false : { opacity: 0, x: -26 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#244C47] p-8 text-white sm:p-10 lg:col-span-5 lg:min-h-[480px]"
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: EASE_OUT }}
+            className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#244C47] p-8 text-white shadow-[0_20px_50px_rgba(23,45,53,0.12)] sm:p-10 lg:col-span-5 lg:min-h-[480px]"
           >
-            <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full border border-white/10" />
-            <div className="absolute -right-10 -top-10 h-52 w-52 rounded-full border border-white/10" />
+            <motion.div
+              style={{ rotate: ringRotate }}
+              className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full border border-dashed border-white/15"
+            />
+            <div className="pointer-events-none absolute -right-10 -top-10 h-52 w-52 rounded-full border border-white/10" />
 
             <div className="relative z-10 flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">
@@ -129,10 +153,18 @@ export default function Features() {
                 appointments at a time that fits your schedule.
               </p>
 
-              <div className="mt-8 inline-flex items-center gap-3 border-b border-white/30 pb-2 text-sm font-medium text-[#D7E8DD]">
+              <SweepLink
+                href="/auth/register?role=patient"
+                hoverFillClass="bg-[#4D8276]"
+                clickFillClass="bg-[#163330]"
+                className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-medium text-[#E4F0E9] transition-[color,border-color,transform] duration-300 hover:border-[#8CB9A8] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#244C47]"
+              >
                 Simple. Convenient. Reliable.
-                <ArrowUpRight size={16} />
-              </div>
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </SweepLink>
             </div>
           </motion.div>
 
@@ -145,12 +177,22 @@ export default function Features() {
                 return (
                   <motion.div
                     key={feature.title}
-                    initial={{ opacity: 0, y: 18 }}
+                    initial={reduceMotion ? false : { opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.45, delay: index * 0.08 }}
-                    className="group flex gap-5 py-6 first:pt-0 last:pb-0 sm:gap-7"
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: index * 0.08,
+                      ease: EASE_OUT,
+                    }}
+                    className="group relative isolate flex gap-5 overflow-hidden rounded-xl px-3 py-6 first:pt-4 last:pb-4 sm:gap-7 sm:px-4"
                   >
+                    {/* Left-to-right soft background wash on hover */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 bg-[#EEF3EE] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                    />
+
                     <div className="flex shrink-0 flex-col items-center gap-3">
                       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E8EFEB] text-[#315F55] transition-colors duration-300 group-hover:bg-[#315F55] group-hover:text-white">
                         <Icon size={21} strokeWidth={1.7} />
@@ -163,13 +205,13 @@ export default function Features() {
 
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-3">
-                        <h3 className="text-lg font-semibold tracking-tight text-[#172D35] transition-colors group-hover:text-[#4D8276] sm:text-xl">
+                        <h3 className="text-lg font-semibold tracking-tight text-[#172D35] transition-colors group-hover:text-[#315F55] sm:text-xl">
                           {feature.title}
                         </h3>
 
                         <ArrowUpRight
                           size={18}
-                          className="shrink-0 text-[#A0AAA3] transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#315F55]"
+                          className="shrink-0 text-[#A0AAA3] transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#315F55]"
                         />
                       </div>
 
@@ -183,7 +225,6 @@ export default function Features() {
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );

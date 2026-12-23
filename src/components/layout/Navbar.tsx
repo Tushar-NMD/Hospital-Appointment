@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 
 import Avatar from "@/components/ui/Avatar";
+import { SweepLink } from "@/components/home/SweepAction";
 import { useApp } from "@/context/AppContext";
 import { cn } from "@/lib/utils";
 
@@ -200,15 +201,17 @@ export default function Navbar() {
           {user ? (
             <>
               {pageLinks.length > 0 && (
-                <Link
+                <SweepLink
                   href={appLinks[0].href}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#1E4545] px-5 py-3 text-[13px] font-semibold text-white transition hover:bg-[#163737] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8276] focus-visible:ring-offset-4"
+                  hoverFillClass="bg-[#2D675B]"
+                  clickFillClass="bg-[#122F2D]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1E4545] px-5 py-3 text-[13px] font-semibold text-white transition-[transform,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8276] focus-visible:ring-offset-4"
                 >
                   {user.role === "doctor"
                     ? "Open dashboard"
                     : "Find a doctor"}
                   <ArrowUpRight size={16} />
-                </Link>
+                </SweepLink>
               )}
 
               {/* PROFILE DROPDOWN */}
@@ -298,6 +301,48 @@ export default function Navbar() {
                   )}
                 </AnimatePresence>
               </div>
+            </>
+          ) : pathname === "/" ? (
+            <>
+              <SweepLink
+                href="/auth/login?role=doctor"
+                hoverFillClass="bg-[#E8EFEB]"
+                clickFillClass="bg-[#D5E4DC]"
+                className={cn(
+                  "rounded-full px-4 py-3 text-[13px] font-medium text-[#697872] transition-colors duration-300 hover:text-[#1E4545]",
+                  focusRing
+                )}
+              >
+                For doctors
+              </SweepLink>
+
+              <SweepLink
+                href="/auth/login?role=patient"
+                hoverFillClass="bg-[#1E4545]"
+                clickFillClass="bg-[#122F2D]"
+                className={cn(
+                  "rounded-full border border-[#DCE2D9] bg-white px-5 py-3 text-[13px] font-semibold text-[#29433E] transition-[color,border-color,transform] duration-300 hover:border-[#1E4545] hover:text-white active:text-white",
+                  focusRing
+                )}
+              >
+                Log in
+              </SweepLink>
+
+              <SweepLink
+                href="/auth/register?role=patient"
+                hoverFillClass="bg-[#2D675B]"
+                clickFillClass="bg-[#122F2D]"
+                className={cn(
+                  "group inline-flex items-center gap-2 rounded-full bg-[#1E4545] px-5 py-3 text-[13px] font-semibold text-white transition-[transform,box-shadow] duration-300",
+                  focusRing
+                )}
+              >
+                Book appointment
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </SweepLink>
             </>
           ) : (
             <>
@@ -444,14 +489,27 @@ export default function Navbar() {
                     Log in
                   </Link>
 
-                  <Link
-                    href="/auth/register?role=patient"
-                    onClick={closeMenus}
-                    className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#1E4545] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#163737]"
-                  >
-                    Book appointment
-                    <ArrowUpRight size={17} />
-                  </Link>
+                  {pathname === "/" ? (
+                    <SweepLink
+                      href="/auth/register?role=patient"
+                      onClick={closeMenus}
+                      hoverFillClass="bg-[#2D675B]"
+                      clickFillClass="bg-[#122F2D]"
+                      className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#1E4545] px-5 py-4 text-sm font-semibold text-white"
+                    >
+                      Book appointment
+                      <ArrowUpRight size={17} />
+                    </SweepLink>
+                  ) : (
+                    <Link
+                      href="/auth/register?role=patient"
+                      onClick={closeMenus}
+                      className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#1E4545] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#163737]"
+                    >
+                      Book appointment
+                      <ArrowUpRight size={17} />
+                    </Link>
+                  )}
                 </>
               )}
             </div>

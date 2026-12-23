@@ -1,4 +1,5 @@
 import HeroCarousel from "@/components/home/HeroCarousel";
+import LandingScrollProgress from "@/components/home/LandingScrollProgress";
 import Statistics from "@/components/home/Statistics";
 import HowItWorks from "@/components/home/HowItWorks";
 import Features from "@/components/home/Features";
@@ -11,6 +12,7 @@ import Footer from "@/components/layout/Footer";
 export default function HomePage() {
   return (
     <>
+      <LandingScrollProgress />
       <HeroCarousel />
       <Statistics />
       <HowItWorks />
