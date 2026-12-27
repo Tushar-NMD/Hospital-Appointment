@@ -56,6 +56,12 @@ export const api = {
         body: JSON.stringify({ email, password, role }),
       }),
 
+    googleLogin: (credential: string, role: "patient" | "doctor") =>
+      request<{ user: User; token: string }>("/auth/google", {
+        method: "POST",
+        body: JSON.stringify({ credential, role }),
+      }),
+
     me: () =>
       request<{ user: User; doctorProfile?: DoctorProfile }>("/auth/me"),
 

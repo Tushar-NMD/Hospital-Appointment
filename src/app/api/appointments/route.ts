@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
       patientId: patient._id,
       patientName: patient.name,
       patientEmail: patient.email,
-      patientPhone: patient.phone,
+      patientPhone: patient.phone || "Not provided",
       doctorId: doctor._id,
       doctorName: doctor.name,
       date,

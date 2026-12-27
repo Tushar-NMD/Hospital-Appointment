@@ -36,6 +36,7 @@ export interface User {
   phone: string;
   role: UserRole;
   photo?: string;
+  authProvider?: "local" | "google";
   createdAt: string;
 }
 

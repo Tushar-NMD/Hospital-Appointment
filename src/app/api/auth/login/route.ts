@@ -22,7 +22,13 @@ export async function POST(req: NextRequest) {
     }
 
     const user = await User.findOne({ email: email.toLowerCase() }).select("+password");
-    if (!user || !(await verifyPassword(password, user.password))) {
+    if (!user) {
+      return error("Invalid email or password", 401);
+    }
+    if (!user.password) {
+      return error("This account uses Google Sign-In. Please continue with Google.", 401);
+    }
+    if (!(await verifyPassword(password, user.password))) {
       return error("Invalid email or password", 401);
     }
 

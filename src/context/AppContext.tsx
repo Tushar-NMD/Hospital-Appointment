@@ -17,6 +17,7 @@ import {
 } from "@/types";
 import { api } from "@/lib/api/client";
 import { setToken, clearToken, getToken } from "@/lib/api/token";
+import { googleLogout } from "@react-oauth/google";
 
 interface DoctorStats {
   total: number;
@@ -34,6 +35,7 @@ interface AppContextType {
   doctorProfile: DoctorProfile | null;
   isLoading: boolean;
   login: (email: string, password: string, role: "patient" | "doctor") => Promise<{ success: boolean; message: string }>;
+  googleLogin: (credential: string, role: "patient" | "doctor") => Promise<{ success: boolean; message: string }>;
   register: (
     data: Omit<User, "id" | "createdAt"> & { password: string }
   ) => Promise<{ success: boolean; message: string }>;
@@ -120,6 +122,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return { success: false, message: res.message || "Invalid email or password" };
   }, [refreshUser]);
 
+  const googleLogin = useCallback(
+    async (credential: string, role: "patient" | "doctor") => {
+      const res = await api.auth.googleLogin(credential, role);
+      if (res.success && res.data) {
+        setToken(res.data.token);
+        setUser(res.data.user);
+        await refreshUser();
+        return { success: true, message: "Login successful" };
+      }
+      return { success: false, message: res.message || "Google authentication failed" };
+    },
+    [refreshUser]
+  );
+
   const register = useCallback(
     async (data: Omit<User, "id" | "createdAt"> & { password: string }) => {
       const res = await api.auth.register({
@@ -143,6 +159,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     await api.auth.logout();
+    googleLogout();
     clearToken();
     setUser(null);
     setDoctorProfile(null);
@@ -287,6 +304,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         doctorProfile,
         isLoading,
         login,
+        googleLogin,
         register,
         logout,
         refreshUser,
