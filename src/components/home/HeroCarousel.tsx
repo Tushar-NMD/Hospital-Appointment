@@ -9,15 +9,14 @@ import {
   useTransform,
 } from "framer-motion";
 import {
-  ArrowRight,
   CalendarDays,
   Check,
   Clock3,
   HeartPulse,
 } from "lucide-react";
 import { heroSlides } from "@/lib/mock-data";
-import { SweepLink } from "@/components/home/SweepAction";
 import BookAppointmentButton from "@/components/home/BookAppointmentButton";
+import DoctorPortalButton from "@/components/home/DoctorPortalButton";
 
 const steps = [
   {
@@ -71,138 +70,115 @@ export default function HeroCarousel() {
 
   return (
     <main id="home" className="bg-[#F7F6F2] text-[#172D35]">
-      {/* HERO */}
+      {/* HERO - Full Width with Overlay */}
       <section
         ref={heroRef}
-        className="mx-auto max-w-[1440px] px-5 pb-16 pt-[108px] sm:px-8 sm:pt-28 lg:px-14 lg:pb-24 lg:pt-32"
+        className="relative min-h-[85vh] overflow-hidden"
       >
-        <div className="grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
-          {/* LEFT */}
-          <div className="relative z-10">
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: EASE_OUT }}
-              className="mb-8 flex items-center gap-3"
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#DDEBE6] text-[#287565]">
-                <HeartPulse size={19} />
-              </span>
-              <span className="text-xs font-bold uppercase tracking-[0.19em] text-[#52716B]">
-                A better way to access healthcare
-              </span>
-            </motion.div>
-
-            <motion.h1
-              initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.08, ease: EASE_OUT }}
-              className="max-w-[650px] font-display text-[46px] font-semibold leading-[1.08] tracking-[-0.045em] text-[#172D35] sm:text-6xl xl:text-[76px]"
-            >
-              Your health
-              <br />
-              deserves
-              <span className="font-normal italic text-[#4D8276]">
-                {" "}your time.
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.16, ease: EASE_OUT }}
-              className="mt-7 max-w-[460px] text-base leading-8 text-[#667773] sm:text-lg"
-            >
-              Finding the right doctor should be simple. Book your
-              appointment, receive your token and stay updated on
-              your turn without waiting around.
-            </motion.p>
-
-            {/* ACTIONS */}
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.24, ease: EASE_OUT }}
-              className="mt-9 flex flex-col gap-3 sm:flex-row"
-            >
-              <BookAppointmentButton variant="primary" />
-
-              <SweepLink
-                href="/auth/login?role=doctor"
-                hoverFillClass="bg-[#1E4545]"
-                clickFillClass="bg-[#122F2D]"
-                className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-[#D7DFD9] bg-transparent px-7 text-sm font-semibold text-[#29433E] transition-[color,border-color,transform] duration-300 hover:border-[#1E4545] hover:text-white active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4545] focus-visible:ring-offset-4"
-              >
-                Doctor portal
-                <ArrowRight
-                  size={16}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </SweepLink>
-            </motion.div>
-
-            {/* SMALL TRUST ROW */}
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.32, ease: EASE_OUT }}
-              className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-[#E3E5DE] pt-6"
-            >
-              {["Simple booking", "Digital token", "Queue tracking"].map(
-                (item) => (
-                  <span
-                    key={item}
-                    className="flex items-center gap-2 text-xs font-medium text-[#65766F]"
-                  >
-                    <Check size={14} className="text-[#4D8276]" />
-                    {item}
-                  </span>
-                )
-              )}
-            </motion.div>
-          </div>
-
-          {/* RIGHT IMAGE COMPOSITION */}
+        {/* Background Image - Full Width */}
+        <div className="absolute inset-0">
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.75, delay: 0.14, ease: EASE_OUT }}
-            className="relative mx-auto w-full max-w-[650px] lg:ml-auto"
+            style={{ scale: imageScale, y: imageY }}
+            className="relative h-full w-full will-change-transform"
           >
-            <div className="relative aspect-[4/4.15] overflow-hidden rounded-[180px_180px_18px_18px] bg-[#DCE7DF] sm:aspect-[5/4.5]">
+            <Image
+              src={heroSlides[0].image}
+              alt="Doctor providing care to a patient"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          </motion.div>
+          
+          {/* Gradient Overlays */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#172D35]/95 via-[#172D35]/75 to-[#172D35]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#172D35]/90 via-transparent to-transparent" />
+        </div>
+
+        {/* Content on Top of Image */}
+        <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-16 pt-[140px] sm:px-8 sm:pt-32 lg:px-14 lg:pb-24 lg:pt-40">
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_auto]">
+            {/* LEFT CONTENT */}
+            <div className="relative">
               <motion.div
-                style={{ scale: imageScale, y: imageY }}
-                className="relative h-full w-full will-change-transform"
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, ease: EASE_OUT }}
+                className="mb-8 flex items-center gap-3"
               >
-                <Image
-                  src={heroSlides[0].image}
-                  alt="Doctor providing care to a patient"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 52vw, 100vw"
-                  className="object-cover"
-                />
+                {/* <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm"> */}
+                  {/* <HeartPulse size={19} /> */}
+                {/* </span> */}
+                <span className="text-xs font-bold uppercase tracking-[0.19em] text-white/90">
+                  A better way to access healthcare
+                </span>
               </motion.div>
 
-              <div className="absolute inset-0 bg-gradient-to-t from-[#132E2A]/55 via-transparent to-transparent" />
+              <motion.h1
+                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.08, ease: EASE_OUT }}
+                className="max-w-[650px] font-display text-[46px] font-semibold leading-[1.08] tracking-[-0.045em] text-white sm:text-6xl xl:text-[76px]"
+              >
+                Your health
+                <br />
+                deserves
+                <span className="font-normal italic text-[#86C5B5]">
+                  {" "}your time.
+                </span>
+              </motion.h1>
 
-              <div className="absolute bottom-8 left-7 right-7 text-white sm:bottom-10 sm:left-10">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/75">
-                  Healthcare, made simpler
-                </p>
-                <p className="mt-2 max-w-[340px] font-display text-2xl font-medium leading-snug sm:text-3xl">
-                  More time for life. Less time in queues.
-                </p>
-              </div>
+              <motion.p
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.16, ease: EASE_OUT }}
+                className="mt-7 max-w-[460px] text-base leading-8 text-white/80 sm:text-lg"
+              >
+                Finding the right doctor should be simple. Book your
+                appointment, receive your token and stay updated on
+                your turn without waiting around.
+              </motion.p>
+
+              {/* ACTIONS */}
+              <motion.div
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.24, ease: EASE_OUT }}
+                className="mt-9 flex flex-col gap-3 sm:flex-row"
+              >
+                <BookAppointmentButton variant="primary" />
+                <DoctorPortalButton />
+              </motion.div>
+
+              {/* SMALL TRUST ROW */}
+              <motion.div
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.32, ease: EASE_OUT }}
+                className="mt-10 flex flex-wrap gap-x-6 gap-y-3 pt-6"
+              >
+                {["Simple booking", "Digital token", "Queue tracking"].map(
+                  (item) => (
+                    <span
+                      key={item}
+                      className="flex items-center gap-2 text-xs font-medium text-white/70"
+                    >
+                      <Check size={14} className="text-[#86C5B5]" />
+                      {item}
+                    </span>
+                  )
+                )}
+              </motion.div>
             </div>
 
-            {/* APPOINTMENT TOKEN */}
+            {/* RIGHT SIDE - APPOINTMENT TOKEN CARD */}
             <motion.div
               style={{ y: tokenY }}
               initial={reduceMotion ? false : { opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.3, ease: EASE_OUT }}
-              className="absolute -bottom-8 left-3 w-[min(290px,85%)] rounded-xl border border-[#E6E8E1] bg-white p-5 shadow-[0_18px_55px_rgba(24,48,40,0.13)] will-change-transform sm:-left-10 sm:bottom-10"
+              className="w-[min(320px,100%)] rounded-xl border border-white/10 bg-white/95 p-5 shadow-[0_18px_55px_rgba(0,0,0,0.3)] backdrop-blur-sm will-change-transform"
             >
               <div className="flex items-center justify-between border-b border-dashed border-[#DCE2DC] pb-4">
                 <div>
@@ -240,24 +216,7 @@ export default function HeroCarousel() {
                 Example queue status · 1 patient ahead
               </div>
             </motion.div>
-
-            {/* SMALL DECORATIVE LABEL */}
-            <motion.div
-              style={{ y: badgeY }}
-              initial={reduceMotion ? false : { opacity: 0, x: 18 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.36, ease: EASE_OUT }}
-              className="absolute -right-2 top-8 hidden items-center gap-3 rounded-full border border-white/70 bg-[#F7F6F2] px-4 py-3 shadow-lg will-change-transform sm:flex lg:-right-5"
-            >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4D8276] opacity-60" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#4D8276]" />
-              </span>
-              <span className="text-xs font-semibold tracking-wide text-[#385B50]">
-                Care that respects your time
-              </span>
-            </motion.div>
-          </motion.div>
+          </div>
         </div>
       </section>
 

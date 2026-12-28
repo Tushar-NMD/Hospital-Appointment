@@ -14,33 +14,30 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { name, email, password, phone, role, photo } = body;
 
-    if (!name || !email || !password || !phone || !role) {
+    if (!name || !email || !password || !role) {
       return error("All fields are required");
     }
-    if (name.length < 5 || name.length > 20) {
-      return error("Name must be 5-20 characters");
+    if (name.length < 3 || name.length > 20) {
+      return error("Name must be 3-20 characters");
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return error("Invalid email format");
     }
-    if (!phone.startsWith("+91") || phone.replace("+91", "").length !== 10) {
+    if (phone && (!phone.startsWith("+91") || phone.replace("+91", "").length !== 10)) {
       return error("Phone must be +91 followed by 10 digits");
     }
-    if (password.length !== 5) {
-      return error("Password must be exactly 5 characters");
+    if (password.length < 5) {
+      return error("Password must be at least 5 characters");
     }
     if (!["patient", "doctor"].includes(role)) {
       return error("Invalid role");
-    }
-    if (!photo) {
-      return error("Profile photo is required");
     }
 
     const exists = await User.findOne({ email: email.toLowerCase() });
     if (exists) return error("Email already registered", 409);
 
-    let photoUrl = photo;
-    if (photo.startsWith("data:")) {
+    let photoUrl = photo || "";
+    if (photo && photo.startsWith("data:")) {
       photoUrl = await uploadPhoto(photo);
     }
 
@@ -48,7 +45,7 @@ export async function POST(req: NextRequest) {
       name,
       email: email.toLowerCase(),
       password: await hashPassword(password),
-      phone,
+      phone: phone || "",
       role,
       photo: photoUrl,
     });

@@ -155,9 +155,9 @@ export default function Testimonials() {
                 <SweepButton
                   type="button"
                   onClick={prev}
-                  hoverFillClass="bg-[#315F55]"
-                  clickFillClass="bg-[#1E4545]"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D7DFD9] bg-transparent text-[#315F55] transition-[color,border-color,transform] duration-300 hover:border-[#315F55] hover:text-white active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315F55] focus-visible:ring-offset-2"
+                  hoverFillClass="bg-[#2D6A6A]"
+                  clickFillClass="bg-[#163B3B]"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#E5E7E0] bg-white text-[#1E4545] transition-all duration-300 hover:bg-[#F3F4F6] hover:border-[#D1D5DB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4545] focus-visible:ring-offset-2"
                   aria-label="Previous testimonial"
                 >
                   <ChevronLeft size={19} />
@@ -166,9 +166,9 @@ export default function Testimonials() {
                 <SweepButton
                   type="button"
                   onClick={next}
-                  hoverFillClass="bg-[#315F55]"
-                  clickFillClass="bg-[#1E4545]"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D7DFD9] bg-transparent text-[#315F55] transition-[color,border-color,transform] duration-300 hover:border-[#315F55] hover:text-white active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315F55] focus-visible:ring-offset-2"
+                  hoverFillClass="bg-[#2D6A6A]"
+                  clickFillClass="bg-[#163B3B]"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#E5E7E0] bg-white text-[#1E4545] transition-all duration-300 hover:bg-[#F3F4F6] hover:border-[#D1D5DB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4545] focus-visible:ring-offset-2"
                   aria-label="Next testimonial"
                 >
                   <ChevronRight size={19} />

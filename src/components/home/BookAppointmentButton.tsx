@@ -68,17 +68,17 @@ export default function BookAppointmentButton({
     switch (variant) {
       case "primary":
         return cn(
-          "inline-flex min-h-14 items-center justify-center gap-5 rounded-full bg-[#1E4545] px-7 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(30,69,69,0.2)] transition-[box-shadow,transform] duration-300 hover:shadow-[0_14px_34px_rgba(30,69,69,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4545] focus-visible:ring-offset-4",
+          "inline-flex min-h-14 items-center justify-center gap-5 rounded-full bg-[#1E4545] px-7 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(30,69,69,0.2)] transition-all duration-300 hover:bg-[#2D6A6A] hover:shadow-[0_14px_34px_rgba(30,69,69,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4545] focus-visible:ring-offset-4",
           className
         );
       case "secondary":
         return cn(
-          "inline-flex items-center gap-3 rounded-full border border-[#C9D4CC] bg-white/60 px-6 py-3.5 text-sm font-semibold text-[#1E4545] transition-[color,border-color,transform] duration-300 hover:border-[#1E4545] hover:text-white active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4545] focus-visible:ring-offset-4",
+          "inline-flex items-center gap-3 rounded-full border border-[#E5E7E0] bg-white px-6 py-3.5 text-sm font-semibold text-[#1E4545] transition-all duration-300 hover:bg-[#F3F4F6] hover:border-[#D1D5DB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4545] focus-visible:ring-offset-4",
           className
         );
       case "outline":
         return cn(
-          "group inline-flex items-center gap-2 rounded-full bg-[#1E4545] px-5 py-3 text-[13px] font-semibold text-white transition-[transform,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8276] focus-visible:ring-offset-4",
+          "group inline-flex items-center gap-2 rounded-full bg-[#1E4545] px-5 py-3 text-[13px] font-semibold text-white transition-all duration-300 hover:bg-[#2D6A6A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4545] focus-visible:ring-offset-4",
           className
         );
       default:
@@ -91,13 +91,13 @@ export default function BookAppointmentButton({
     
     switch (variant) {
       case "primary":
-        return "bg-[#2D675B]";
+        return "bg-[#2D6A6A]";
       case "secondary":
-        return "bg-[#1E4545]";
+        return "bg-[#F3F4F6]";
       case "outline":
-        return "bg-[#2D675B]";
+        return "bg-[#2D6A6A]";
       default:
-        return "bg-[#2D675B]";
+        return "bg-[#2D6A6A]";
     }
   };
 
@@ -106,13 +106,13 @@ export default function BookAppointmentButton({
     
     switch (variant) {
       case "primary":
-        return "bg-[#122F2D]";
+        return "bg-[#163B3B]";
       case "secondary":
-        return "bg-[#122F2D]";
+        return "bg-[#E5E7EB]";
       case "outline":
-        return "bg-[#122F2D]";
+        return "bg-[#163B3B]";
       default:
-        return "bg-[#122F2D]";
+        return "bg-[#163B3B]";
     }
   };
 

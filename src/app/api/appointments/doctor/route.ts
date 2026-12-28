@@ -14,9 +14,12 @@ export async function GET(req: NextRequest) {
     const date = req.nextUrl.searchParams.get("date");
 
     const filter: Record<string, unknown> = { doctorId: auth.payload.userId };
-    if (date) filter.date = date;
+    // Only filter by date if date parameter is provided
+    if (date) {
+      filter.date = date;
+    }
 
-    const appointments = await Appointment.find(filter).sort({ serialNumber: 1 });
+    const appointments = await Appointment.find(filter).sort({ date: -1, serialNumber: 1 });
 
     const active = appointments.filter((a) => a.status !== "cancelled");
     const stats = {

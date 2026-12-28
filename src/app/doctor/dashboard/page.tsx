@@ -17,6 +17,7 @@ import {
   IndianRupee,
   CreditCard,
   Loader2,
+  TrendingUp,
 } from "lucide-react";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import AppointmentRow from "@/components/doctor/AppointmentRow";
@@ -27,11 +28,13 @@ import { Appointment, AppointmentStatus } from "@/types";
 import { getTodayString, formatDate, formatCurrency } from "@/lib/utils";
 
 type FilterStatus = "all" | AppointmentStatus;
+type TimeFilter = "today" | "week" | "month" | "all";
 
 export default function DoctorDashboardPage() {
   const router = useRouter();
   const { user, doctorProfile, fetchDoctorAppointments } = useApp();
   const [filter, setFilter] = useState<FilterStatus>("all");
+  const [timeFilter, setTimeFilter] = useState<TimeFilter>("today");
   const [selectedDate, setSelectedDate] = useState(getTodayString());
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [stats, setStats] = useState({
@@ -54,11 +57,67 @@ export default function DoctorDashboardPage() {
 
   const loadAppointments = useCallback(async () => {
     setLoading(true);
-    const data = await fetchDoctorAppointments(selectedDate);
-    setAppointments(data.appointments);
-    setStats(data.stats);
+    
+    // For week, month, and all filters, don't send date param to get all appointments
+    let dateParam = timeFilter === "today" ? selectedDate : "";
+    
+    const data = await fetchDoctorAppointments(dateParam);
+    
+    // Filter appointments based on time filter
+    let filteredAppointments = data.appointments;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    if (timeFilter === "today") {
+      // Show only today's appointments
+      filteredAppointments = data.appointments.filter((apt: Appointment) => {
+        const aptDate = new Date(apt.date);
+        aptDate.setHours(0, 0, 0, 0);
+        return aptDate.getTime() === today.getTime();
+      });
+    } else if (timeFilter === "week") {
+      // Show last 7 days
+      const weekAgo = new Date(today);
+      weekAgo.setDate(today.getDate() - 7);
+      
+      filteredAppointments = data.appointments.filter((apt: Appointment) => {
+        const aptDate = new Date(apt.date);
+        aptDate.setHours(0, 0, 0, 0);
+        return aptDate >= weekAgo && aptDate <= today;
+      });
+    } else if (timeFilter === "month") {
+      // Show last 30 days
+      const monthAgo = new Date(today);
+      monthAgo.setDate(today.getDate() - 30);
+      
+      filteredAppointments = data.appointments.filter((apt: Appointment) => {
+        const aptDate = new Date(apt.date);
+        aptDate.setHours(0, 0, 0, 0);
+        return aptDate >= monthAgo && aptDate <= today;
+      });
+    }
+    // else timeFilter === "all" - show all appointments (no filtering)
+    
+    setAppointments(filteredAppointments);
+    
+    // Recalculate stats for filtered data
+    const active = filteredAppointments.filter((a: Appointment) => a.status !== "cancelled");
+    const recalculatedStats = {
+      total: filteredAppointments.length,
+      waiting: filteredAppointments.filter((a: Appointment) => a.status === "waiting").length,
+      confirmed: filteredAppointments.filter((a: Appointment) => a.status === "confirmed").length,
+      inProgress: filteredAppointments.filter((a: Appointment) => a.status === "in-progress").length,
+      completed: filteredAppointments.filter((a: Appointment) => a.status === "completed").length,
+      cancelled: filteredAppointments.filter((a: Appointment) => a.status === "cancelled").length,
+      paymentPending: active.filter((a: Appointment) => a.paymentStatus === "pending").length,
+      paymentCollected: active
+        .filter((a: Appointment) => a.paymentStatus === "paid")
+        .reduce((sum: number, a: Appointment) => sum + a.consultationFee, 0),
+    };
+    
+    setStats(recalculatedStats);
     setLoading(false);
-  }, [fetchDoctorAppointments, selectedDate]);
+  }, [fetchDoctorAppointments, selectedDate, timeFilter]);
 
   useEffect(() => {
     loadAppointments();
@@ -196,49 +255,103 @@ export default function DoctorDashboardPage() {
                 <p className="text-2xl font-bold text-[#243D35]">
                   {formatCurrency(stats.paymentCollected)}
                 </p>
-                <p className="text-sm text-[#6B8278]">Collected Today</p>
+                <p className="text-sm text-[#6B8278]">
+                  {timeFilter === "today" ? "Collected Today" : timeFilter === "week" ? "Collected (7 Days)" : timeFilter === "month" ? "Collected (30 Days)" : "Total Collected"}
+                </p>
               </div>
             </Card>
           </div>
 
           <Card className="p-4 mb-6 !border-[#DCE8E1]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <Calendar className="w-5 h-5 text-[#315F55]" />
-                <div>
-                  <input
-                    type="date"
-                    value={selectedDate}
-                    onChange={(e) => setSelectedDate(e.target.value)}
-                    className="px-3 py-1.5 rounded-lg border border-[#C7D9CE] bg-[#F8FAF8] text-[#315F55] text-sm focus:outline-none focus:ring-2 focus:ring-[#6B9B89]"
-                  />
-                  <p className="text-xs text-[#6B8278] mt-1">
-                    {formatDate(selectedDate)}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {filters.map((f) => (
+            <div className="flex flex-col gap-4">
+              {/* Time Filter Tabs */}
+              <div className="flex items-center gap-2">
+                <TrendingUp className="w-5 h-5 text-[#315F55]" />
+                <div className="flex flex-wrap gap-2">
                   <button
-                    key={f.key}
-                    onClick={() => setFilter(f.key)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                      filter === f.key
+                    onClick={() => setTimeFilter("today")}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                      timeFilter === "today"
                         ? "bg-[#315F55] text-white shadow-sm"
                         : "bg-[#E8EFEB] text-[#526E64] hover:bg-[#DCE8E1]"
                     }`}
                   >
-                    {f.label}
+                    Today
                   </button>
-                ))}
+                  <button
+                    onClick={() => setTimeFilter("week")}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                      timeFilter === "week"
+                        ? "bg-[#315F55] text-white shadow-sm"
+                        : "bg-[#E8EFEB] text-[#526E64] hover:bg-[#DCE8E1]"
+                    }`}
+                  >
+                    Last 7 Days
+                  </button>
+                  <button
+                    onClick={() => setTimeFilter("month")}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                      timeFilter === "month"
+                        ? "bg-[#315F55] text-white shadow-sm"
+                        : "bg-[#E8EFEB] text-[#526E64] hover:bg-[#DCE8E1]"
+                    }`}
+                  >
+                    Last 30 Days
+                  </button>
+                  <button
+                    onClick={() => setTimeFilter("all")}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                      timeFilter === "all"
+                        ? "bg-[#315F55] text-white shadow-sm"
+                        : "bg-[#E8EFEB] text-[#526E64] hover:bg-[#DCE8E1]"
+                    }`}
+                  >
+                    All Time
+                  </button>
+                </div>
+              </div>
+              
+              {/* Status Filter and Date Picker */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                {timeFilter === "today" && (
+                  <div className="flex items-center gap-3">
+                    <Calendar className="w-5 h-5 text-[#315F55]" />
+                    <div>
+                      <input
+                        type="date"
+                        value={selectedDate}
+                        onChange={(e) => setSelectedDate(e.target.value)}
+                        className="px-3 py-1.5 rounded-lg border border-[#C7D9CE] bg-[#F8FAF8] text-[#315F55] text-sm focus:outline-none focus:ring-2 focus:ring-[#6B9B89]"
+                      />
+                      <p className="text-xs text-[#6B8278] mt-1">
+                        {formatDate(selectedDate)}
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap gap-2">
+                  {filters.map((f) => (
+                    <button
+                      key={f.key}
+                      onClick={() => setFilter(f.key)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                        filter === f.key
+                          ? "bg-[#315F55] text-white shadow-sm"
+                          : "bg-[#E8EFEB] text-[#526E64] hover:bg-[#DCE8E1]"
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </Card>
 
           <div>
             <h2 className="font-display font-semibold text-lg text-[#243D35] mb-4">
-              Patient Queue (Serial Order)
+              {timeFilter === "today" ? "Patient Queue (Serial Order)" : timeFilter === "all" ? "All Appointments (Including Upcoming)" : "Appointments History"}
             </h2>
 
             {loading ? (

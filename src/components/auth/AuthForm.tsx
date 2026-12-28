@@ -89,24 +89,29 @@ export default function AuthForm({ mode }: AuthFormProps) {
     e.preventDefault();
     setError("");
 
-    if (!form.email.trim() || !form.password) {
+    // Trim values
+    const trimmedEmail = form.email.trim();
+    const trimmedName = form.name.trim();
+    const trimmedPassword = form.password.trim();
+
+    if (!trimmedEmail || !trimmedPassword) {
       setError("Please fill in all required fields.");
       return;
     }
 
-    if (form.password.length !== 5) {
-      setError("Password must be exactly 5 characters.");
+    if (trimmedPassword.length < 5) {
+      setError("Password must be at least 5 characters.");
       return;
     }
 
     if (mode === "register") {
-      if (!form.name.trim()) {
+      if (!trimmedName) {
         setError("Please enter your full name.");
         return;
       }
 
-      if (form.name.trim().length < 5) {
-        setError("Name must be at least 5 characters.");
+      if (trimmedName.length < 3) {
+        setError("Name must be at least 3 characters.");
         return;
       }
     }
@@ -115,7 +120,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
     try {
       if (mode === "login") {
-        const result = await login(form.email.trim(), form.password, role);
+        const result = await login(trimmedEmail, trimmedPassword, role);
 
         if (result.success) {
           router.push(
@@ -127,13 +132,13 @@ export default function AuthForm({ mode }: AuthFormProps) {
         setError(result.message);
       } else {
         const defaultPhoto = `https://ui-avatars.com/api/?name=${encodeURIComponent(
-          form.name.trim()
+          trimmedName
         )}&size=200&background=315F55&color=fff&bold=true`;
 
         const result = await register({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          password: form.password,
+          name: trimmedName,
+          email: trimmedEmail,
+          password: trimmedPassword,
           phone: "",
           photo: defaultPhoto,
           role,
@@ -290,10 +295,10 @@ export default function AuthForm({ mode }: AuthFormProps) {
                 onChange={(e) =>
                   setForm({
                     ...form,
-                    password: e.target.value.slice(0, 5),
+                    password: e.target.value.slice(0, 10),
                   })
                 }
-                maxLength={5}
+                maxLength={10}
                 required
                 className={`${inputClass} pr-12`}
               />
