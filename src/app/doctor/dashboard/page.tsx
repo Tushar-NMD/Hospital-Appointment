@@ -59,7 +59,7 @@ export default function DoctorDashboardPage() {
     setLoading(true);
     
     // For week, month, and all filters, don't send date param to get all appointments
-    let dateParam = timeFilter === "today" ? selectedDate : "";
+    const dateParam = timeFilter === "today" ? selectedDate : "";
     
     const data = await fetchDoctorAppointments(dateParam);
     

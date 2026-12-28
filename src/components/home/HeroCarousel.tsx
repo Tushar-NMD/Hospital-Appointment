@@ -62,11 +62,6 @@ export default function HeroCarousel() {
     [0, 1],
     reduceMotion ? [0, 0] : [0, -36]
   );
-  const badgeY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    reduceMotion ? [0, 0] : [0, -18]
-  );
 
   return (
     <main id="home" className="bg-[#F7F6F2] text-[#172D35]">
