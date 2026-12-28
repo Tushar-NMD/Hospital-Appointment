@@ -22,6 +22,7 @@ import Avatar from "@/components/ui/Avatar";
 import { SweepLink } from "@/components/home/SweepAction";
 import { useApp } from "@/context/AppContext";
 import { cn } from "@/lib/utils";
+import BookAppointmentButton from "@/components/home/BookAppointmentButton";
 
 const sectionLinks = [
   { href: "/#home", label: "Home" },
@@ -328,21 +329,7 @@ export default function Navbar() {
                 Log in
               </SweepLink>
 
-              <SweepLink
-                href="/auth/register?role=patient"
-                hoverFillClass="bg-[#2D675B]"
-                clickFillClass="bg-[#122F2D]"
-                className={cn(
-                  "group inline-flex items-center gap-2 rounded-full bg-[#1E4545] px-5 py-3 text-[13px] font-semibold text-white transition-[transform,box-shadow] duration-300",
-                  focusRing
-                )}
-              >
-                Book appointment
-                <ArrowUpRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </SweepLink>
+              <BookAppointmentButton variant="outline" />
             </>
           ) : (
             <>
@@ -366,19 +353,10 @@ export default function Navbar() {
                 Log in
               </Link>
 
-              <Link
-                href="/auth/register?role=patient"
-                className={cn(
-                  "group inline-flex items-center gap-2 rounded-full bg-[#1E4545] px-5 py-3 text-[13px] font-semibold text-white transition hover:bg-[#163737]",
-                  focusRing
-                )}
-              >
-                Book appointment
-                <ArrowUpRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </Link>
+              <BookAppointmentButton 
+                variant="outline"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#1E4545] px-5 py-3 text-[13px] font-semibold text-white transition hover:bg-[#163737] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8276] focus-visible:ring-offset-4"
+              />
             </>
           )}
         </div>
@@ -490,25 +468,15 @@ export default function Navbar() {
                   </Link>
 
                   {pathname === "/" ? (
-                    <SweepLink
-                      href="/auth/register?role=patient"
-                      onClick={closeMenus}
-                      hoverFillClass="bg-[#2D675B]"
-                      clickFillClass="bg-[#122F2D]"
+                    <BookAppointmentButton 
+                      variant="outline"
                       className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#1E4545] px-5 py-4 text-sm font-semibold text-white"
-                    >
-                      Book appointment
-                      <ArrowUpRight size={17} />
-                    </SweepLink>
+                    />
                   ) : (
-                    <Link
-                      href="/auth/register?role=patient"
-                      onClick={closeMenus}
+                    <BookAppointmentButton 
+                      variant="outline"
                       className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#1E4545] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#163737]"
-                    >
-                      Book appointment
-                      <ArrowUpRight size={17} />
-                    </Link>
+                    />
                   )}
                 </>
               )}

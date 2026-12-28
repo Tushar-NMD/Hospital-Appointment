@@ -10,15 +10,14 @@ import {
 } from "framer-motion";
 import {
   ArrowRight,
-  ArrowUpRight,
   CalendarDays,
   Check,
   Clock3,
   HeartPulse,
-  MoveRight,
 } from "lucide-react";
 import { heroSlides } from "@/lib/mock-data";
 import { SweepLink } from "@/components/home/SweepAction";
+import BookAppointmentButton from "@/components/home/BookAppointmentButton";
 
 const steps = [
   {
@@ -126,18 +125,7 @@ export default function HeroCarousel() {
               transition={{ duration: 0.6, delay: 0.24, ease: EASE_OUT }}
               className="mt-9 flex flex-col gap-3 sm:flex-row"
             >
-              <SweepLink
-                href="/auth/register?role=patient"
-                hoverFillClass="bg-[#2D675B]"
-                clickFillClass="bg-[#122F2D]"
-                className="inline-flex min-h-14 items-center justify-center gap-5 rounded-full bg-[#1E4545] px-7 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(30,69,69,0.2)] transition-[box-shadow,transform] duration-300 hover:shadow-[0_14px_34px_rgba(30,69,69,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4545] focus-visible:ring-offset-4"
-              >
-                Book an appointment
-                <ArrowUpRight
-                  size={19}
-                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </SweepLink>
+              <BookAppointmentButton variant="primary" />
 
               <SweepLink
                 href="/auth/login?role=doctor"
@@ -360,18 +348,10 @@ export default function HeroCarousel() {
           </div>
 
           <div className="mt-14 flex justify-end">
-            <SweepLink
-              href="/auth/register?role=patient"
-              hoverFillClass="bg-[#1E4545]"
-              clickFillClass="bg-[#122F2D]"
-              className="inline-flex items-center gap-3 rounded-full border border-[#C9D4CC] bg-white/60 px-6 py-3.5 text-sm font-semibold text-[#1E4545] transition-[color,border-color,transform] duration-300 hover:border-[#1E4545] hover:text-white active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4545] focus-visible:ring-offset-4"
-            >
-              Start with your appointment
-              <MoveRight
-                size={18}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </SweepLink>
+            <BookAppointmentButton 
+              variant="secondary"
+              showIcon={true}
+            />
           </div>
         </div>
       </section>
