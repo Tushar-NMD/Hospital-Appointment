@@ -37,46 +37,16 @@ async function request<T>(
 
 export const api = {
   auth: {
-    register: (body: {
-      name: string;
-      email: string;
-      password: string;
-      phone: string;
-      role: "patient" | "doctor";
-      photo: string;
-    }) =>
-      request<{ user: User; token: string }>("/auth/register", {
-        method: "POST",
-        body: JSON.stringify(body),
-      }),
-
-    login: (email: string, password: string, role: "patient" | "doctor") =>
-      request<{ user: User; token: string }>("/auth/login", {
-        method: "POST",
-        body: JSON.stringify({ email, password, role }),
-      }),
-
     googleLogin: (credential: string, role: "patient" | "doctor") =>
       request<{ user: User; token: string }>("/auth/google", {
         method: "POST",
         body: JSON.stringify({ credential, role }),
       }),
 
-    kindeSync: () =>
-      request<{ user: User; doctorProfile?: DoctorProfile; token: string }>(
-        "/auth/kinde-sync",
-        { method: "POST" }
-      ),
-
     me: () =>
-      request<{ user: User; doctorProfile?: DoctorProfile; token?: string }>(
-        "/auth/me"
-      ),
+      request<{ user: User; doctorProfile?: DoctorProfile }>("/auth/me"),
 
-    logout: () =>
-      request<{ message: string; hasKindeSession?: boolean }>("/auth/logout", {
-        method: "POST",
-      }),
+    logout: () => request<{ message: string }>("/auth/logout", { method: "POST" }),
   },
 
   patient: {

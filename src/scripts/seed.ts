@@ -4,7 +4,6 @@
  */
 import { config } from "dotenv";
 import mongoose from "mongoose";
-import bcrypt from "bcryptjs";
 
 config({ path: ".env.local" });
 
@@ -98,8 +97,6 @@ const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 
 async function seed() {
   await mongoose.connect(MONGODB_URI!);
-  const hash = await bcrypt.hash("doctor123", 12);
-  const patientHash = await bcrypt.hash("patient123", 12);
 
   for (const doc of doctors) {
     const existing = await User.findOne({ email: doc.email });
@@ -110,7 +107,6 @@ async function seed() {
     const user = await User.create({
       name: doc.name,
       email: doc.email,
-      password: hash,
       phone: doc.phone,
       role: "doctor",
       photo: doc.image,
@@ -138,15 +134,14 @@ async function seed() {
     await User.create({
       name: "Amit Sharma",
       email: "patient@medcare.com",
-      password: patientHash,
       phone: "+91 98765 12345",
       role: "patient",
       photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
     });
-    console.log("Created patient: patient@medcare.com / patient123");
+    console.log("Created patient: patient@medcare.com");
   }
 
-  console.log("\nSeed complete! Doctor login: doctor@medcare.com / doctor123");
+  console.log("\nSeed complete!");
   await mongoose.disconnect();
 }
 

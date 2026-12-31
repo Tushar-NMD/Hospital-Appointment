@@ -16,7 +16,7 @@ import {
   User,
 } from "@/types";
 import { api } from "@/lib/api/client";
-import { setToken, clearToken } from "@/lib/api/token";
+import { setToken, clearToken, getToken } from "@/lib/api/token";
 import { googleLogout } from "@react-oauth/google";
 
 interface DoctorStats {
@@ -34,17 +34,7 @@ interface AppContextType {
   user: User | null;
   doctorProfile: DoctorProfile | null;
   isLoading: boolean;
-  login: (email: string, password: string, role: "patient" | "doctor") => Promise<{ success: boolean; message: string }>;
   googleLogin: (credential: string, role: "patient" | "doctor") => Promise<{ success: boolean; message: string }>;
-  syncKindeSession: () => Promise<{
-    success: boolean;
-    message: string;
-    user?: User;
-    doctorProfile?: DoctorProfile | null;
-  }>;
-  register: (
-    data: Omit<User, "id" | "createdAt"> & { password: string }
-  ) => Promise<{ success: boolean; message: string }>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
   updatePatientProfile: (
@@ -97,11 +87,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   const refreshUser = useCallback(async () => {
+    if (!getToken()) {
+      setUser(null);
+      setDoctorProfile(null);
+      return;
+    }
     const res = await api.auth.me();
     if (res.success && res.data) {
-      if (res.data.token) {
-        setToken(res.data.token);
-      }
       setUser(res.data.user);
       setDoctorProfile(res.data.doctorProfile ?? null);
     } else {
@@ -113,17 +105,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     refreshUser().finally(() => setIsLoading(false));
-  }, [refreshUser]);
-
-  const login = useCallback(async (email: string, password: string, role: "patient" | "doctor") => {
-    const res = await api.auth.login(email, password, role);
-    if (res.success && res.data) {
-      setToken(res.data.token);
-      setUser(res.data.user);
-      await refreshUser();
-      return { success: true, message: "Login successful" };
-    }
-    return { success: false, message: res.message || "Invalid email or password" };
   }, [refreshUser]);
 
   const googleLogin = useCallback(
@@ -140,58 +121,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [refreshUser]
   );
 
-  const register = useCallback(
-    async (data: Omit<User, "id" | "createdAt"> & { password: string }) => {
-      const res = await api.auth.register({
-        name: data.name,
-        email: data.email,
-        password: data.password,
-        phone: data.phone,
-        role: data.role,
-        photo: data.photo || "",
-      });
-      if (res.success && res.data) {
-        setToken(res.data.token);
-        setUser(res.data.user);
-        await refreshUser();
-        return { success: true, message: "Registration successful" };
-      }
-      return { success: false, message: res.message || "Registration failed" };
-    },
-    [refreshUser]
-  );
-
-  const syncKindeSession = useCallback(async () => {
-    const res = await api.auth.kindeSync();
-    if (res.success && res.data) {
-      setToken(res.data.token);
-      setUser(res.data.user);
-      setDoctorProfile(res.data.doctorProfile ?? null);
-      return {
-        success: true,
-        message: "Login successful",
-        user: res.data.user,
-        doctorProfile: res.data.doctorProfile ?? null,
-      };
-    }
-    return {
-      success: false,
-      message: res.message || "Failed to synchronize session",
-    };
-  }, []);
-
   const logout = useCallback(async () => {
-    const isKindeUser = user?.authProvider === "kinde";
-    const res = await api.auth.logout();
+    await api.auth.logout();
     googleLogout();
     clearToken();
     setUser(null);
     setDoctorProfile(null);
-
-    if (res.data?.hasKindeSession || isKindeUser) {
-      window.location.href = "/api/auth/logout";
-    }
-  }, [user]);
+  }, []);
 
   const updatePatientProfile = useCallback(
     async (data: Partial<Pick<User, "name" | "phone" | "photo">>) => {
@@ -331,10 +267,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         user,
         doctorProfile,
         isLoading,
-        login,
         googleLogin,
-        syncKindeSession,
-        register,
         logout,
         refreshUser,
         updatePatientProfile,

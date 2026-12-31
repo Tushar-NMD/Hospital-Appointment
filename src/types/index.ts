@@ -31,12 +31,11 @@ export interface QueueInfo {
 export interface User {
   id: string;
   email: string;
-  password: string;
   name: string;
   phone: string;
   role: UserRole;
   photo?: string;
-  authProvider?: "local" | "google" | "kinde";
+  authProvider?: "local" | "google";
   createdAt: string;
 }
 

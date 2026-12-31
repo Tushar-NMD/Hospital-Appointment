@@ -121,7 +121,6 @@ export const defaultUsers: User[] = [
   {
     id: "doc-1",
     email: "doctor@medcare.com",
-    password: "doctor123",
     name: "Dr. Rajesh Kumar",
     phone: "+91 98765 43210",
     role: "doctor",
@@ -130,7 +129,6 @@ export const defaultUsers: User[] = [
   {
     id: "pat-1",
     email: "patient@medcare.com",
-    password: "patient123",
     name: "Amit Sharma",
     phone: "+91 98765 12345",
     role: "patient",
@@ -239,7 +237,6 @@ export const additionalDoctors: User[] = [
   {
     id: "doc-2",
     email: "neuro@medcare.com",
-    password: "doctor123",
     name: "Dr. Priya Sharma",
     phone: "+91 98765 43211",
     role: "doctor",
@@ -248,7 +245,6 @@ export const additionalDoctors: User[] = [
   {
     id: "doc-3",
     email: "ortho@medcare.com",
-    password: "doctor123",
     name: "Dr. Vikram Singh",
     phone: "+91 98765 43212",
     role: "doctor",
@@ -257,7 +253,6 @@ export const additionalDoctors: User[] = [
   {
     id: "doc-4",
     email: "pediatric@medcare.com",
-    password: "doctor123",
     name: "Dr. Ananya Patel",
     phone: "+91 98765 43213",
     role: "doctor",

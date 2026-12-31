@@ -7,6 +7,16 @@ import { signToken } from "@/lib/auth/jwt";
 import { success, error } from "@/lib/api/response";
 import { setAuthCookie } from "@/lib/api/cookies";
 
+function getAuthorizedDoctorEmails(): Set<string> {
+  const raw = process.env.AUTHORIZED_DOCTOR_EMAILS || "";
+  return new Set(
+    raw
+      .split(",")
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean)
+  );
+}
+
 export async function POST(req: NextRequest) {
   try {
     const { credential, role } = await req.json();
@@ -50,7 +60,7 @@ export async function POST(req: NextRequest) {
     await connectDB();
 
     const googleId = payload.sub;
-    const email = payload.email.toLowerCase();
+    const email = payload.email.toLowerCase().trim();
     const name = payload.name?.trim() || email.split("@")[0];
     const picture = payload.picture?.trim() || "";
 
@@ -69,7 +79,7 @@ export async function POST(req: NextRequest) {
         await user.save();
       }
     } else {
-      const existingByEmail = await User.findOne({ email }).select("+password");
+      const existingByEmail = await User.findOne({ email });
 
       if (existingByEmail) {
         if (existingByEmail.role !== role) {
@@ -86,7 +96,7 @@ export async function POST(req: NextRequest) {
           );
         }
 
-        // Safely link verified Google account while preserving existing local password
+        // Link verified Google account while preserving existing MongoDB role
         existingByEmail.googleId = googleId;
         existingByEmail.emailVerified = true;
         if (!existingByEmail.photo && picture) {
@@ -95,6 +105,14 @@ export async function POST(req: NextRequest) {
         await existingByEmail.save();
         user = existingByEmail;
       } else {
+        // Prevent unauthorized users from registering themselves as doctors
+        if (role === "doctor" && !getAuthorizedDoctorEmails().has(email)) {
+          return error(
+            "This Google account is not authorized for doctor registration. Please contact an administrator or sign in as a patient.",
+            403
+          );
+        }
+
         const photoUrl =
           picture ||
           `https://ui-avatars.com/api/?name=${encodeURIComponent(

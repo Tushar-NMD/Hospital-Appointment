@@ -8,8 +8,7 @@ export interface IUser extends Document {
   role: "patient" | "doctor";
   photo?: string;
   googleId?: string;
-  kindeId?: string;
-  authProvider: "local" | "google" | "kinde";
+  authProvider: "local" | "google";
   emailVerified: boolean;
   createdAt: Date;
 }
@@ -23,8 +22,7 @@ const UserSchema = new Schema<IUser>(
     role: { type: String, enum: ["patient", "doctor"], required: true },
     photo: { type: String },
     googleId: { type: String, unique: true, sparse: true },
-    kindeId: { type: String, unique: true, sparse: true },
-    authProvider: { type: String, enum: ["local", "google", "kinde"], default: "local" },
+    authProvider: { type: String, enum: ["local", "google"], default: "local" },
     emailVerified: { type: Boolean, default: false },
   },
   { timestamps: { createdAt: true, updatedAt: true } }
