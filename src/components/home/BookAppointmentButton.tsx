@@ -54,7 +54,7 @@ export default function BookAppointmentButton({
   // Determine the href based on user state
   const getHref = () => {
     if (!user) {
-      return "/auth/register?role=patient";
+      return "/auth/login?role=patient";
     }
     if (user.role === "patient") {
       return "/patient/doctors";

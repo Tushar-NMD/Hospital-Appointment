@@ -12,6 +12,7 @@
     "seed": "npx tsx src/scripts/seed.ts"
   },
   "dependencies": {
+    "@kinde-oss/kinde-auth-nextjs": "^2.13.3",
     "@react-oauth/google": "^0.13.5",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.10.0",

@@ -4,9 +4,21 @@ import { User, formatUser } from "@/models/User";
 import { DoctorProfile } from "@/models/DoctorProfile";
 import { hashPassword } from "@/lib/auth/password";
 import { signToken } from "@/lib/auth/jwt";
+import { runKindeAuth } from "@/lib/auth/kinde-handler";
 import { uploadPhoto } from "@/lib/cloudinary";
 import { success, error } from "@/lib/api/response";
 import { setAuthCookie } from "@/lib/api/cookies";
+
+export async function GET(req: NextRequest) {
+  const url = new URL(req.url);
+  if (!url.searchParams.has("post_login_redirect_url")) {
+    url.searchParams.set("post_login_redirect_url", "/auth/callback");
+  }
+  const forwardedReq = new NextRequest(url, { headers: req.headers });
+  return runKindeAuth(forwardedReq, {
+    params: Promise.resolve({ kindeAuth: "register" }),
+  });
+}
 
 export async function POST(req: NextRequest) {
   try {

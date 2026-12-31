@@ -3,8 +3,20 @@ import { connectDB } from "@/lib/db/connect";
 import { User, formatUser } from "@/models/User";
 import { verifyPassword } from "@/lib/auth/password";
 import { signToken } from "@/lib/auth/jwt";
+import { runKindeAuth } from "@/lib/auth/kinde-handler";
 import { success, error } from "@/lib/api/response";
 import { setAuthCookie } from "@/lib/api/cookies";
+
+export async function GET(req: NextRequest) {
+  const url = new URL(req.url);
+  if (!url.searchParams.has("post_login_redirect_url")) {
+    url.searchParams.set("post_login_redirect_url", "/auth/callback");
+  }
+  const forwardedReq = new NextRequest(url, { headers: req.headers });
+  return runKindeAuth(forwardedReq, {
+    params: Promise.resolve({ kindeAuth: "login" }),
+  });
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -26,7 +38,7 @@ export async function POST(req: NextRequest) {
       return error("Invalid email or password", 401);
     }
     if (!user.password) {
-      return error("This account uses Google Sign-In. Please continue with Google.", 401);
+      return error("This account uses passwordless or Google sign-in. Please continue with Google or Email OTP.", 401);
     }
     if (!(await verifyPassword(password, user.password))) {
       return error("Invalid email or password", 401);

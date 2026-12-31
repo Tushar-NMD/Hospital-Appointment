@@ -154,7 +154,7 @@ export default function Features() {
               </p>
 
               <SweepLink
-                href="/auth/register?role=patient"
+                href="/auth/login?role=patient"
                 hoverFillClass="bg-[#4D8276]"
                 clickFillClass="bg-[#163330]"
                 className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-medium text-[#E4F0E9] transition-[color,border-color,transform] duration-300 hover:border-[#8CB9A8] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#244C47]"

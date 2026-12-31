@@ -62,10 +62,21 @@ export const api = {
         body: JSON.stringify({ credential, role }),
       }),
 
-    me: () =>
-      request<{ user: User; doctorProfile?: DoctorProfile }>("/auth/me"),
+    kindeSync: () =>
+      request<{ user: User; doctorProfile?: DoctorProfile; token: string }>(
+        "/auth/kinde-sync",
+        { method: "POST" }
+      ),
 
-    logout: () => request("/auth/logout", { method: "POST" }),
+    me: () =>
+      request<{ user: User; doctorProfile?: DoctorProfile; token?: string }>(
+        "/auth/me"
+      ),
+
+    logout: () =>
+      request<{ message: string; hasKindeSession?: boolean }>("/auth/logout", {
+        method: "POST",
+      }),
   },
 
   patient: {

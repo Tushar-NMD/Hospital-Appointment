@@ -87,9 +87,7 @@ export default function Footer() {
             <ul className="space-y-4 text-sm">
               {[
                 { name: "Patient Login", href: "/auth/login?role=patient" },
-                { name: "Patient Register", href: "/auth/register?role=patient" },
                 { name: "Doctor Login", href: "/auth/login?role=doctor" },
-                { name: "Doctor Register", href: "/auth/register?role=doctor" },
               ].map((link) => (
                 <li key={link.name}>
                   <Link
