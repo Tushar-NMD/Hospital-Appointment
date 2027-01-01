@@ -89,6 +89,19 @@ export default function Navbar() {
     };
   }, []);
 
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen]);
+
   const appLinks = user
     ? user.role === "doctor"
       ? roleLinks.doctor
@@ -158,7 +171,7 @@ export default function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-[55] transition-all duration-300",
         scrolled
           ? "border-b border-[#E3E6DE] bg-[#F7F6F2]/95 shadow-[0_5px_25px_rgba(25,49,40,0.05)] backdrop-blur-xl"
           : "border-b border-[#E9E9E2] bg-[#F7F6F2]"
@@ -380,27 +393,50 @@ export default function Navbar() {
       {/* MOBILE MENU */}
       <AnimatePresence initial={false}>
         {isOpen && (
-          <motion.div
-            id="mobile-menu"
-            initial={{
-              opacity: 0,
-              height: 0,
-            }}
-            animate={{
-              opacity: 1,
-              height: "auto",
-            }}
-            exit={{
-              opacity: 0,
-              height: 0,
-            }}
-            transition={{
-              duration: reduceMotion ? 0 : 0.22,
-              ease: "easeInOut",
-            }}
-            className="overflow-hidden border-t border-[#E5E7DF] bg-[#F7F6F2] lg:hidden"
-          >
-            <div className="mx-auto flex max-h-[calc(100dvh-76px)] max-w-[1440px] flex-col overflow-y-auto px-5 py-5 sm:px-8">
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setIsOpen(false)}
+              className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm lg:hidden"
+            />
+
+            {/* Slide-in Menu from Right */}
+            <motion.div
+              id="mobile-menu"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.3,
+                ease: "easeInOut",
+              }}
+              className="fixed right-0 top-0 z-[70] flex h-screen w-[85%] max-w-[320px] flex-col overflow-y-auto border-l border-[#E5E7DF] bg-[#F7F6F2] shadow-2xl lg:hidden"
+            >
+            <div className="flex max-h-screen flex-col px-5 py-5 sm:px-6">
+              {/* Close Button */}
+              <div className="mb-6 flex items-center justify-between">
+                <Link href="/" onClick={closeMenus} className="flex items-center gap-2">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1E4545] text-white">
+                    <HeartPulse size={19} strokeWidth={1.8} />
+                  </span>
+                  <span className="font-display text-lg font-bold text-[#172D35]">
+                    MedCare<span className="text-[#4D8276]">.</span>
+                  </span>
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close menu"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E1E5DD] bg-white text-[#29433E] transition hover:bg-[#EAEDE5]"
+                >
+                  <X size={20} />
+                </button>
+              </div>
 
               <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#94A098]">
                 Navigation
@@ -482,6 +518,7 @@ export default function Navbar() {
               )}
             </div>
           </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>
